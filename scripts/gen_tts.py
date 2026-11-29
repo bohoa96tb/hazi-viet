@@ -42,12 +42,11 @@ DEFAULT_BITRATE = "48k"
 SAMPLE_RATE = 24000  # mono 24 kHz
 
 STYLE = (
-    "Giọng giáo viên song ngữ Trung-Việt ấm áp, thân thiện như đang kèm một "
-    "người bạn học tiếng Trung. Tiếng Trung đọc rõ từng thanh điệu, tốc độ "
-    "vừa chậm, nhấn đúng trọng âm. Tiếng Việt tự nhiên, mềm mại, không đọc "
-    "như robot. Nghỉ ngắn tự nhiên giữa từ tiếng Trung và phần giải thích, "
-    "nghỉ lâu hơn một chút khi chuyển sang từ mới. Tuyệt đối không đọc ký "
-    "hiệu, không đọc ghi chú sân khấu, chỉ đọc đúng lời trong kịch bản."
+    "Clear, warm bilingual Mandarin-Vietnamese narrator. Read the provided "
+    "script strictly verbatim word-for-word. Never add, invent, or insert "
+    "any extra words, transitions, or filler phrases such as 'nghĩa là', "
+    "'ví dụ nhé', or 'nhắc lại nhé'. Pronounce Mandarin tones accurately, "
+    "speak Vietnamese naturally, and use brief clean pauses at punctuation."
 )
 
 MARKDOWN_HINTS = ("#", "*", "_", "`", ">", "|", "[", "]", "(", ")", "/", "http://", "https://")
