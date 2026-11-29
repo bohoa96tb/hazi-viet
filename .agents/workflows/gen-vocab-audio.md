@@ -56,6 +56,9 @@ bằng cụm báo hiệu.
 - Nếu câu ví dụ trùng y hệt từ gốc thì bỏ qua ví dụ, chỉ đọc từ → nghĩa
   → chốt từ, để tránh nghe lặp ba lần cùng một âm (tiền lệ: 不客气,
   对不起, 没关系 ở Bài 1).
+- Số trong phần tiếng Việt (câu dịch, câu dẫn) luôn viết bằng chữ —
+  "hai mươi hai", không viết "22" — để TTS đọc đúng và tự nhiên (quy
+  tắc chốt 2026-11-29 từ Bài 2, từ 号).
 - Nếu nghĩa tiếng Việt đã trùng đúng âm Hán-Việt của từ thì không đọc
   cụm "âm Hán Việt là..." nữa, tránh thừa lời (tiền lệ: 学生 nghĩa là
   Học sinh ở Bài 1).
