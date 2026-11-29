@@ -22,6 +22,18 @@ Listening Pilot và mọi dự án khác.
    `audio/vocab/scripts/<group_id>.txt`.
 5. Gặp lỗi 429: dừng ngay, không retry, báo lại và chờ.
 6. Tạo thử lần đầu bằng `--lite` trên nhánh preview, gửi file nghe thử,
+   **STYLE khóa verbatim (chốt 2026-11-29):** biến `STYLE` trong
+   `scripts/gen_tts.py` là chỉ dẫn tiếng Anh ngắn yêu cầu đọc nguyên văn
+   tuyệt đối, cấm tự thêm từ đệm/chuyển ý; không dùng mô tả nhập vai tự
+   do kiểu "như đang kèm một người bạn học..." vì model dễ tự chêm lời.
+   **Bản chốt phát hành dùng model chính thức `gemini-3.8-flash-tts`**
+   (không `--lite`) vì bản Flash bám văn bản nguyên văn chặt hơn; bản
+   Lite chỉ để nghe thử nhanh trong quá trình duyệt kịch bản. **Sau khi
+   tạo MP3, bắt buộc chép kiểm tra toàn bộ file** (đầu, giữa, cuối —
+   không chỉ một đoạn) và xác nhận 0 lần các cụm cấm ("nghĩa là",
+   "ví dụ nhé", "nhắc lại nhé"...) rồi mới gửi cho Bui; khi gửi phải
+   ghi rõ dung lượng byte và thời lượng chính xác để tránh nhầm file cũ
+   cùng tên còn nằm trong cuộc trò chuyện.
    chỉ merge sau khi Bui nghe và duyệt.
 
 ## Nhịp đọc chuẩn (nghe rảnh tay tự nhiên, ít lời thừa)
