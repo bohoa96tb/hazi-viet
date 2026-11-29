@@ -1,0 +1,13 @@
+# Bí mật & môi trường cục bộ — không bao giờ commit
+.env
+.env.*
+!.env.example
+.venv/
+
+# Kịch bản TTS nháp (bản duyệt cuối lưu tại audio/vocab/scripts/)
+.tmp_*_script.txt
+
+# Âm thanh tạm khi tạo MP3
+*.tmp.wav
+.tmp_tts/
+__pycache__/

@@ -150,3 +150,5 @@ body:has(.word-dashboard) main{max-width:960px;padding-top:20px}.compact-heading
 .player-example{text-align:center;font-family:serif;font-size:23px;line-height:1.55;margin:12px 0 0;overflow-wrap:anywhere}
 .player-example-pinyin{text-align:center;color:#d4b771;font-size:15.5px;line-height:1.5;margin:5px 0 0;overflow-wrap:anywhere}
 .player-word-pinyin[hidden],.player-example[hidden],.player-example-pinyin[hidden]{display:none}
+
+.mp3-panel audio{width:100%;margin:10px 0}.mp3-rates{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.mp3-rates span{font-size:12px;color:var(--muted)}.mp3-rates button{min-height:40px;padding:8px 14px}
