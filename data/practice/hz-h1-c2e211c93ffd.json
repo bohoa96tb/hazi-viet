@@ -1,0 +1,780 @@
+{
+ "version": 1,
+ "authorship": {
+  "type": "human-video",
+  "label": "Video người thật có sẵn trên YouTube (không phải giọng AI, không phải giọng đọc của thiết bị).",
+  "voiceLabel": "Giọng người thật trong video (Chinese Station)",
+  "voiceVerification": "Cả 5 video đều đã được phát thử trên YouTube ngày 01/12/2026: người thật đóng vai, nói tiếng Trung phổ thông rõ ràng; bản chính và bản phụ đề tiếng Trung dài bằng nhau trong sai số làm tròn 1 giây ở cả 5 video; cả 5 đều có tùy chọn nhúng chính thức. Riêng CS4-1501: trang có đủ 5 bản như các trang khác (bản đầy đủ là bản ghép lặp 3 lượt phụ đề, 48 giây; các bản đơn dài 9 giây).",
+  "transcriptSource": "Lời thoại lấy nguyên văn từ trang bài học chính thức của Chinese Station cho đúng từng video (CS4-0313, CS4-1501, CS4-1503, CS4-0504, CS4-2205). Toàn bộ trang được chọn và các trang ứng viên mở rộng đều đã được mở đọc trực tiếp bản in chính thức trước khi biên soạn — bản chép của vòng khảo sát tự động kỳ này lại có chỗ khác bản in thật (ví dụ CS4-0313, CS4-0402, CS4-2203, CS4-2204, CS4-3204), nên chỉ số liệu đã đối chiếu trực tiếp mới được dùng.",
+  "vietnamese": "Nghĩa tiếng Việt, câu hỏi, đáp án và gợi ý tự nói do đội ngũ biên soạn của app viết từ nội dung thật của video, trong phạm vi quyền sử dụng dưới đây.",
+  "note": "5 video dài 9–21 giây; 2 video nghe từng câu với mốc đo từ phụ đề cháy (sai số ±1 giây), 3 video 9 giây nghe cả đoạn vì các câu nối nhau quá nhanh. Chưa kiểm chứng trên thiết bị Android thật.",
+  "rights": "Video của Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai (Chinese Station): nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi nguồn. App nhúng trình phát YouTube chính thức và ghi nguồn tại từng video; không sao chép, không đăng lại video."
+ },
+ "references": [
+  {
+   "title": "Chinese Station — trang chính thức của loạt CS4 (nguồn lời thoại và video)",
+   "url": "https://www.ch-station.org/index-chinese-station4/"
+  },
+  {
+   "title": "CS4-0313 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-0313/"
+  },
+  {
+   "title": "CS4-1501 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-1501/"
+  },
+  {
+   "title": "CS4-1503 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-1503/"
+  },
+  {
+   "title": "CS4-0504 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-0504/"
+  },
+  {
+   "title": "CS4-2205 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-2205/"
+  }
+ ],
+ "lesson": {
+  "key": "hz-h1-c2e211c93ffd",
+  "firstWordId": "hz-h1-c2e211c93ffd",
+  "anchorWordId": "hz-h1-c2e211c93ffd",
+  "levelLabel": "HSK 1",
+  "lessonLabel": "HSK 1 · Bài 4",
+  "theme": "Thời tiết, ăn uống và sinh hoạt",
+  "wordIds": [
+   "hz-h1-c2e211c93ffd",
+   "hz-h1-0896d5d77abe",
+   "hz-h1-b27dafc3d340",
+   "hz-h1-f19e5ba46c86",
+   "hz-h1-bf68a9a65a3c",
+   "hz-h1-05425e414113",
+   "hz-h1-08d9ad458e0a",
+   "hz-h1-a9e42039a465",
+   "hz-h1-26973a46f060",
+   "hz-h1-4f06d6f3c19f",
+   "hz-h1-678ba85d28e7",
+   "hz-h1-8a6b33eeca73",
+   "hz-h1-4b9b99367126",
+   "hz-h1-efc5a07d3d4f",
+   "hz-h1-c4bc9119c0ea",
+   "hz-h1-4b01c12e2fb5",
+   "hz-h1-91011160c68e",
+   "hz-h1-3f18a484d148",
+   "hz-h1-4823c87cc791",
+   "hz-h1-30c9c5791947",
+   "hz-h1-36e11bd81443",
+   "hz-h1-b83b12121e5b",
+   "hz-h1-f164a812765d",
+   "hz-h1-72f8c3542984"
+  ],
+  "note": "Bài 4 là bài về thời tiết, ăn uống và sinh hoạt hằng ngày. Bộ video người thật (9–21 giây, 5 video) phủ 10/24 từ đã xác minh nghe được trong lời thoại: 洗，肉，雨，下雨，天气，水果，多，大，太，好. 14 từ còn thiếu: 水，热，爱，球，白，笑，花，茶，菜，风，奶奶，牛奶，鸡蛋，坏. Ranh giới từ đã áp dụng: 雨 tính ở 有雨 (danh từ, CS4-1501/1503), 下雨 tính riêng ở 要下雨了/很少下雨； 天气预报 không tính cho 天气； 好 tính ở 太好了/带上好 (tính từ vị ngữ), không tính các câu chào công thức; 太 tính cả ở 不太. Đã đối chiếu bản in trực tiếp và đạt, nhưng nhường vì giới hạn 5 video (ứng viên đầu tiên khi mở rộng): CS4-0401 （水）, CS4-0402 （茶）, CS4-2203 （菜 trong 点菜）, CS4-2204 （牛奶）, CS4-2109 （坏）, CS4-3204 （球 trong 打球）, CS4-1915 （热 trong 不冷不热）, CS4-3801 （白 trong 白色的塔） — mở rộng đủ sẽ phủ 18/24. 爱 chỉ có trong CS4-EXTRA-001 (footage chợ tự do, dưới chuẩn — loại theo tiền lệ); 笑，花，风，奶奶，鸡蛋 không có trong bất kỳ hội thoại CS4/CS3 nào ở dạng độc lập đúng nghĩa （鸡蛋 chỉ nằm trong tên món 西红柿鸡蛋汤）."
+ },
+ "prepare": {
+  "focus": "Nghe các đoạn hội thoại rất ngắn về sinh hoạt: về nhà ăn tối, hỏi thời tiết, trời sắp mưa, hỏi trường lớn hay nhỏ, hỏi món ăn thích. Nghe từ khóa trước: 水果，天气，下雨，两万多，喜欢吃肉。",
+  "distractors": [
+   "天气预报 （在 CS4-1503) là “dự báo thời tiết” — một từ khác, không tính cho 天气.",
+   "菜单 （在 các video gọi món) là “thực đơn”, khác với 菜 “món ăn; rau”.",
+   "最好 là “tốt nhất”, một từ khác — không tính cho 好 của bài này."
+  ]
+ },
+ "recordings": [
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; bản chính đã phát thử, lời thoại khớp trang nguồn và có tùy chọn nhúng chính thức (01/12/2026).",
+   "id": "cs4-0313",
+   "lessonCode": "CS4-0313",
+   "title": "Về nhà ăn tối và rửa tay",
+   "situation": "Đại Vũ đi làm về, tiện đường mua ít trái cây; Yumi nói cơm đã xong, bảo anh rửa tay rồi ăn ngay — tối nay ăn mì tương đen mà anh thích.",
+   "sourcePage": "https://www.ch-station.org/cs4-0313/",
+   "watchUrl": "https://www.youtube.com/watch?v=zsoTAVjNDFg",
+   "videoId": "zsoTAVjNDFg",
+   "subtitleVideoId": "8TIBuAEe8KQ",
+   "fullVideoId": "H4P6WtW58PY",
+   "durationSec": 21,
+   "durationNote": "Video 21 giây (bản phụ đề hiển thị 20–21 giây tùy cách làm tròn); hội thoại chiếm gần như toàn bộ video",
+   "goal": "Nghe và nắm được: Đại Vũ mua gì trên đường về, và tối nay ăn món gì.",
+   "prepWords": [
+    {
+     "zh": "顺路",
+     "vi": "tiện đường"
+    },
+    {
+     "zh": "新鲜",
+     "vi": "tươi"
+    },
+    {
+     "zh": "炸酱面",
+     "vi": "mì tương đen"
+    }
+   ],
+   "addsNewWords": [
+    "洗",
+    "水果",
+    "太",
+    "好"
+   ],
+   "gist": {
+    "q": "Tối nay hai người ăn món gì?",
+    "options": [
+     "Cơm trắng với rau xào",
+     "Mì tương đen",
+     "Cháo trắng"
+    ],
+    "answer": 1,
+    "explain": "Yumi nói 吃你喜欢的炸酱面 — ăn mì tương đen mà anh thích."
+   },
+   "details": [
+    {
+     "q": "Trên đường về, Đại Vũ mua gì?",
+     "options": [
+      "Trái cây",
+      "Bánh mì",
+      "Sữa bò"
+     ],
+     "answer": 0,
+     "a": "Trái cây",
+     "explain": "Anh nói 我顺路买了一点水果 — tiện đường tôi mua một ít trái cây."
+    },
+    {
+     "q": "Trước khi ăn cơm, Yumi bảo Đại Vũ làm gì?",
+     "options": [
+      "Thay quần áo",
+      "Uống một cốc nước",
+      "Rửa tay"
+     ],
+     "answer": 2,
+     "a": "Rửa tay",
+     "explain": "Cô nói 你洗洗手，马上就吃饭 — anh rửa tay đi, sắp ăn cơm ngay đây."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "你回来了。",
+     "vi": "Bạn về rồi à.",
+     "start": 0,
+     "end": 3.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "回来了。我顺路买了一点水果。",
+     "vi": "Về rồi. Tiện đường tôi mua một ít trái cây.",
+     "start": 3.5,
+     "end": 5.5,
+     "words": [
+      "hz-h1-91011160c68e"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "哟，这么新鲜的桃子！",
+     "vi": "Ồ, đào tươi quá!",
+     "start": 5.5,
+     "end": 8.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "饭做好了吗？",
+     "vi": "Cơm xong chưa?",
+     "start": 8.5,
+     "end": 10,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "做好了，你洗洗手，马上就吃饭。",
+     "vi": "Xong rồi, anh rửa tay đi, sắp ăn cơm ngay đây.",
+     "start": 10,
+     "end": 13.5,
+     "words": [
+      "hz-h1-0896d5d77abe"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "今天吃什么？",
+     "vi": "Hôm nay ăn gì?",
+     "start": 13.5,
+     "end": 15.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "吃你喜欢的炸酱面。",
+     "vi": "Ăn mì tương đen mà anh thích.",
+     "start": 15.5,
+     "end": 17,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "太好了。",
+     "vi": "Tuyệt quá!",
+     "start": 17,
+     "end": 19.5,
+     "words": [
+      "hz-h1-f164a812765d",
+      "hz-h1-72f8c3542984"
+     ]
+    }
+   ],
+   "repeat": [
+    8
+   ],
+   "task": {
+    "prompt": "Về đến nhà, hỏi mọi người tối nay ăn món gì.",
+    "frame": "今天___什么？",
+    "sample": {
+     "zh": "今天吃什么？",
+     "vi": "Hôm nay ăn gì?"
+    },
+    "sampleNote": "Chỗ trống điền động từ “ăn” hoặc “uống” （吃 / 喝） tùy bữa; mẫu …什么？ dùng để hỏi “cái gì”."
+   },
+   "listeningNotes": [
+    "洗洗手 dùng dạng lặp của động từ 洗 để nói nhẹ nhàng, thân mật — 洗 ở đây là động từ “rửa” độc lập.",
+    "太好了 là câu cảm thán rất quen thuộc: 太 “quá” + 好 “tốt” = “tuyệt quá!”."
+   ],
+   "compareNote": "Video này bổ sung bốn từ 洗，水果，太，好 cho bộ — nhiều nhất trong các video của bài.",
+   "timingNote": "Mốc từng câu đo từ phụ đề cháy của bản có phụ đề (sai số khoảng ±1 giây); hai bản dài tương đương (20–21 giây) nên dùng chung một bộ mốc."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; bản chính đã phát thử, lời thoại khớp trang nguồn và có tùy chọn nhúng chính thức (01/12/2026).",
+   "id": "cs4-1501",
+   "lessonCode": "CS4-1501",
+   "title": "Hỏi thời tiết hôm nay",
+   "situation": "Tiểu Minh hỏi thời tiết hôm nay; Tanaka nói nghe rằng chiều nay có mưa, nên Tiểu Minh quyết định mang theo ô.",
+   "sourcePage": "https://www.ch-station.org/cs4-1501/",
+   "watchUrl": "https://www.youtube.com/watch?v=kSVIhyUZ_OI",
+   "videoId": "kSVIhyUZ_OI",
+   "subtitleVideoId": "WkrtfbAZwEE",
+   "fullVideoId": "TTsCzUhcqGs",
+   "durationSec": 9,
+   "durationNote": "Một lượt hội thoại dài 9 giây; bản đầy đủ của trang là bản ghép lặp lại hội thoại 3 lượt với các loại phụ đề khác nhau (48 giây)",
+   "goal": "Nghe và nắm được: chiều nay thời tiết thế nào, và Tiểu Minh quyết định làm gì.",
+   "prepWords": [
+    {
+     "zh": "听说",
+     "vi": "nghe nói"
+    },
+    {
+     "zh": "雨伞",
+     "vi": "ô, dù"
+    },
+    {
+     "zh": "带上",
+     "vi": "mang theo"
+    }
+   ],
+   "addsNewWords": [
+    "天气",
+    "雨"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Video một lượt chỉ 9 giây, 4 câu nói nối nhau nhanh nên nghe cả đoạn; mốc từng câu trong lời thoại chỉ để tham khảo vị trí.",
+   "gist": {
+    "q": "Chiều nay thời tiết thế nào?",
+    "options": [
+     "Có mưa",
+     "Nắng to",
+     "Có tuyết"
+    ],
+    "answer": 0,
+    "explain": "Tanaka nói 听说下午有雨 — nghe nói chiều nay có mưa."
+   },
+   "details": [
+    {
+     "q": "Nghe xong dự báo, Tiểu Minh định làm gì?",
+     "options": [
+      "Ở nhà cả ngày",
+      "Mang theo ô",
+      "Đi bơi"
+     ],
+     "answer": 1,
+     "a": "Mang theo ô",
+     "explain": "Anh nói 那我得带雨伞了 — vậy tôi phải mang ô rồi."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "吴小明",
+     "zh": "今天天气怎么样？",
+     "vi": "Thời tiết hôm nay thế nào?",
+     "start": 0,
+     "end": 2.5,
+     "words": [
+      "hz-h1-c4bc9119c0ea"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "听说下午有雨。",
+     "vi": "Nghe nói chiều nay có mưa.",
+     "start": 2.5,
+     "end": 3.5,
+     "words": [
+      "hz-h1-8a6b33eeca73"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "吴小明",
+     "zh": "是吗，那我得带雨伞了。",
+     "vi": "Thế à, vậy tôi phải mang ô rồi.",
+     "start": 3.5,
+     "end": 6,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "对，带上好。",
+     "vi": "Ừ, mang theo thì tốt hơn.",
+     "start": 6,
+     "end": 8.5,
+     "words": [
+      "hz-h1-72f8c3542984"
+     ]
+    }
+   ],
+   "repeat": [
+    1
+   ],
+   "task": {
+    "prompt": "Hỏi thời tiết hôm nay thế nào.",
+    "frame": "今天___怎么样？",
+    "sample": {
+     "zh": "今天天气怎么样？",
+     "vi": "Thời tiết hôm nay thế nào?"
+    },
+    "sampleNote": "Chỗ trống điền chủ đề muốn hỏi （天气 / 身体 / 学习…); mẫu …怎么样？ là “thế nào?”."
+   },
+   "listeningNotes": [
+    "Câu hỏi 今天天气怎么样？ là mẫu hỏi thời tiết kinh điển của HSK1 — nghe rõ từng chữ ở câu đầu tiên.",
+    "雨 ở đây là danh từ “mưa” trong 有雨 “có mưa”, khác với động từ 下雨 “trời mưa”."
+   ],
+   "compareNote": "Video này bổ sung 天气 và 雨 cho bộ.",
+   "timingNote": "Nghe cả đoạn; mốc câu chỉ tham khảo theo phụ đề cháy, sai số khoảng ±1 giây trên một lượt 9 giây."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; bản chính đã phát thử, lời thoại khớp trang nguồn và có tùy chọn nhúng chính thức (01/12/2026).",
+   "id": "cs4-1503",
+   "lessonCode": "CS4-1503",
+   "title": "Trời đột ngột sắp mưa",
+   "situation": "Trời bỗng âm u sắp mưa; dự báo không hề nói hôm nay có mưa, và cả Lý Nguyệt lẫn Tiểu Minh đều không mang ô nên hai người chạy vội.",
+   "sourcePage": "https://www.ch-station.org/cs4-1503/",
+   "watchUrl": "https://www.youtube.com/watch?v=jRdQgX_kKLM",
+   "videoId": "jRdQgX_kKLM",
+   "subtitleVideoId": "PEwDj9Kp-w0",
+   "fullVideoId": "6vKH0GoAS_w",
+   "durationSec": 9,
+   "durationNote": "Video 9 giây (trình phát có thể hiển thị 0:10 do làm tròn); hội thoại chiếm toàn bộ video",
+   "goal": "Nghe và nắm được: chuyện gì bất ngờ xảy ra, và hai người gặp rắc rối gì.",
+   "prepWords": [
+    {
+     "zh": "天阴",
+     "vi": "trời âm u"
+    },
+    {
+     "zh": "天气预报",
+     "vi": "dự báo thời tiết"
+    },
+    {
+     "zh": "糟糕",
+     "vi": "chết rồi, hỏng rồi"
+    },
+    {
+     "zh": "伞",
+     "vi": "ô, dù"
+    }
+   ],
+   "addsNewWords": [
+    "下雨"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Video chỉ 9 giây, 4 câu nói nối nhau rất nhanh nên nghe cả đoạn; mốc từng câu trong lời thoại chỉ để tham khảo vị trí.",
+   "gist": {
+    "q": "Hai người gặp chuyện gì?",
+    "options": [
+     "Họ bị lạc đường",
+     "Họ quên mang tiền",
+     "Trời sắp mưa mà cả hai đều không mang ô"
+    ],
+    "answer": 2,
+    "explain": "Lý Nguyệt nói 天阴了，要下雨了 — trời âm u, sắp mưa rồi; cả hai đều nói mình không mang ô."
+   },
+   "details": [
+    {
+     "q": "Dự báo thời tiết nói gì về hôm nay?",
+     "options": [
+      "Không nói hôm nay có mưa",
+      "Nói chiều nay mưa to",
+      "Nói ngày mai mới có mưa"
+     ],
+     "answer": 0,
+     "a": "Không nói hôm nay có mưa",
+     "explain": "Tiểu Minh nói 天气预报没说今天有雨呀 — dự báo không nói hôm nay có mưa mà."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "天阴了，要下雨了。",
+     "vi": "Trời âm u rồi, sắp mưa rồi.",
+     "start": 0,
+     "end": 2.5,
+     "words": [
+      "hz-h1-efc5a07d3d4f"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "吴小明",
+     "zh": "天气预报没说今天有雨呀。",
+     "vi": "Dự báo thời tiết không nói hôm nay có mưa mà.",
+     "start": 2.5,
+     "end": 4.5,
+     "words": [
+      "hz-h1-8a6b33eeca73"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "糟糕，我没带伞。",
+     "vi": "Chết rồi, tôi không mang ô.",
+     "start": 4.5,
+     "end": 5.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "吴小明",
+     "zh": "我也没带，咱们快跑吧。",
+     "vi": "Tôi cũng không mang, chúng ta chạy nhanh thôi.",
+     "start": 5.5,
+     "end": 8,
+     "words": []
+    }
+   ],
+   "repeat": [
+    1
+   ],
+   "task": {
+    "prompt": "Nhìn trời âm u, nói rằng trời sắp mưa.",
+    "frame": "天阴了，要___了。",
+    "sample": {
+     "zh": "天阴了，要下雨了。",
+     "vi": "Trời âm u rồi, sắp mưa rồi."
+    },
+    "sampleNote": "Chỗ trống điền việc sắp xảy ra （下雨 / 下雪…); mẫu 要…了 báo hiệu việc sắp xảy ra."
+   },
+   "listeningNotes": [
+    "下雨 là động từ “trời mưa”: 要下雨了 nghĩa là “sắp mưa rồi”.",
+    "Trong câu thứ hai, 雨 là danh từ trong 有雨 — cùng một video có cả hai cách dùng của bài."
+   ],
+   "compareNote": "Video này bổ sung 下雨 cho bộ; video CS4-1503 cũng từng dùng cho từ 下 ở HSK2 Bài 1 với vai trò khác.",
+   "timingNote": "Nghe cả đoạn; mốc câu chỉ tham khảo theo phụ đề cháy, sai số khoảng ±1 giây trên video 9 giây."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; bản chính đã phát thử, lời thoại khớp trang nguồn và có tùy chọn nhúng chính thức (01/12/2026).",
+   "id": "cs4-0504",
+   "lessonCode": "CS4-0504",
+   "title": "Trường đại học của bạn lớn không",
+   "situation": "Tanaka hỏi trường của Lý Nguyệt ở đâu và có lớn không; trường ở quận Hải Điến, rất lớn với hơn hai vạn sinh viên.",
+   "sourcePage": "https://www.ch-station.org/cs4-0504/",
+   "watchUrl": "https://www.youtube.com/watch?v=DH8kZqI_BDM",
+   "videoId": "DH8kZqI_BDM",
+   "subtitleVideoId": "BX7DJkqZVvc",
+   "fullVideoId": "ju6mFGDi_do",
+   "durationSec": 9,
+   "durationNote": "Video 9 giây; hội thoại chiếm toàn bộ video",
+   "goal": "Nghe và nắm được: trường của Lý Nguyệt ở đâu và có bao nhiêu sinh viên.",
+   "prepWords": [
+    {
+     "zh": "大学",
+     "vi": "trường đại học"
+    },
+    {
+     "zh": "海淀区",
+     "vi": "quận Hải Điến (ở Bắc Kinh)"
+    },
+    {
+     "zh": "两万多",
+     "vi": "hơn hai vạn (hơn 20.000)"
+    }
+   ],
+   "addsNewWords": [
+    "多",
+    "大"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Video chỉ 9 giây, 4 câu hỏi đáp ngắn nối nhau nhanh nên nghe cả đoạn; mốc từng câu trong lời thoại chỉ để tham khảo vị trí.",
+   "gist": {
+    "q": "Trường của Lý Nguyệt có bao nhiêu sinh viên?",
+    "options": [
+     "Hơn hai nghìn",
+     "Hơn hai vạn",
+     "Hơn hai mươi vạn"
+    ],
+    "answer": 1,
+    "explain": "Cô nói 有两万多个学生 — có hơn hai vạn sinh viên."
+   },
+   "details": [
+    {
+     "q": "Trường của Lý Nguyệt nằm ở đâu?",
+     "options": [
+      "Trung tâm thành phố",
+      "Gần sân bay",
+      "Quận Hải Điến"
+     ],
+     "answer": 2,
+     "a": "Quận Hải Điến",
+     "explain": "Cô nói 在海淀区 — ở quận Hải Điến."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "你们大学在哪儿？",
+     "vi": "Trường đại học của bạn ở đâu?",
+     "start": 0,
+     "end": 1.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "在海淀区。",
+     "vi": "Ở quận Hải Điến.",
+     "start": 1.5,
+     "end": 2.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "你们大学大吗？",
+     "vi": "Trường của bạn có lớn không?",
+     "start": 2.5,
+     "end": 4,
+     "words": [
+      "hz-h1-b83b12121e5b"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "很大，有两万多个学生。",
+     "vi": "Rất lớn, có hơn hai vạn sinh viên.",
+     "start": 4,
+     "end": 7.5,
+     "words": [
+      "hz-h1-b83b12121e5b",
+      "hz-h1-36e11bd81443"
+     ]
+    }
+   ],
+   "repeat": [
+    4
+   ],
+   "task": {
+    "prompt": "Hỏi trường của một người bạn có lớn không.",
+    "frame": "你们___大吗？",
+    "sample": {
+     "zh": "你们大学大吗？",
+     "vi": "Trường đại học của bạn có lớn không?"
+    },
+    "sampleNote": "Chỗ trống điền nơi muốn hỏi （大学 / 学校 / 公司…); mẫu tính từ + 吗？ là câu hỏi “có … không?”."
+   },
+   "listeningNotes": [
+    "大 xuất hiện cả trong câu hỏi （大吗？) và câu trả lời （很大） — nghe được cả hai sắc thái hỏi và khẳng định.",
+    "多 trong 两万多个 là “hơn”: số tròn + 多 nghĩa là “hơn một chút”."
+   ],
+   "compareNote": "Video này bổ sung hai từ 多 và 大 cho bộ.",
+   "timingNote": "Nghe cả đoạn; mốc câu chỉ tham khảo theo phụ đề cháy, sai số khoảng ±1 giây trên video 9 giây."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; bản chính đã phát thử, lời thoại khớp trang nguồn và có tùy chọn nhúng chính thức (01/12/2026).",
+   "id": "cs4-2205",
+   "lessonCode": "CS4-2205",
+   "title": "Bạn thích ăn gì",
+   "situation": "Huệ Mỹ hỏi Shōta thích ăn gì: anh thích ăn thịt, còn cô không thích thịt lắm mà thích cá — hai người quyết định hôm nay gọi một con cá.",
+   "sourcePage": "https://www.ch-station.org/cs4-2205/",
+   "watchUrl": "https://www.youtube.com/watch?v=DVRdAZg6VPU",
+   "videoId": "DVRdAZg6VPU",
+   "subtitleVideoId": "WMEkeXwkXu8",
+   "fullVideoId": "7vm54jfhNQ8",
+   "durationSec": 11,
+   "durationNote": "Video 11 giây (bản phụ đề hiển thị 10–11 giây tùy làm tròn); hội thoại chiếm gần như toàn bộ video",
+   "goal": "Nghe và nắm được: mỗi người thích ăn gì, và họ quyết định ăn gì hôm nay.",
+   "prepWords": [
+    {
+     "zh": "喜欢",
+     "vi": "thích"
+    },
+    {
+     "zh": "鱼",
+     "vi": "cá"
+    },
+    {
+     "zh": "一条鱼",
+     "vi": "một con cá"
+    }
+   ],
+   "addsNewWords": [
+    "肉"
+   ],
+   "gist": {
+    "q": "Cuối cùng hai người quyết định hôm nay ăn gì?",
+    "options": [
+     "Một con cá",
+     "Một đĩa thịt",
+     "Mì tương đen"
+    ],
+    "answer": 0,
+    "explain": "Shōta nói 那我们今天要一条鱼吧 — vậy hôm nay chúng ta gọi một con cá nhé."
+   },
+   "details": [
+    {
+     "q": "Ai thích ăn thịt?",
+     "options": [
+      "Huệ Mỹ",
+      "Shōta",
+      "Cả hai người"
+     ],
+     "answer": 1,
+     "a": "Shōta",
+     "explain": "Anh nói 我喜欢吃肉 — tôi thích ăn thịt; Huệ Mỹ nói cô không thích thịt lắm."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "田中惠美",
+     "zh": "你喜欢吃什么？",
+     "vi": "Bạn thích ăn gì?",
+     "start": 0,
+     "end": 1.5,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "我喜欢吃肉。你呢？",
+     "vi": "Tôi thích ăn thịt. Còn bạn?",
+     "start": 1.5,
+     "end": 3,
+     "words": [
+      "hz-h1-a9e42039a465"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "田中惠美",
+     "zh": "我不太喜欢吃肉，我喜欢吃鱼。",
+     "vi": "Tôi không thích ăn thịt lắm, tôi thích ăn cá.",
+     "start": 3,
+     "end": 6,
+     "words": [
+      "hz-h1-a9e42039a465",
+      "hz-h1-f164a812765d"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "那我们今天要一条鱼吧。",
+     "vi": "Vậy hôm nay chúng ta gọi một con cá nhé.",
+     "start": 6,
+     "end": 9.5,
+     "words": []
+    }
+   ],
+   "repeat": [
+    2
+   ],
+   "task": {
+    "prompt": "Nói món bạn thích ăn và hỏi lại người đối diện.",
+    "frame": "我喜欢吃___。你呢？",
+    "sample": {
+     "zh": "我喜欢吃肉。你呢？",
+     "vi": "Tôi thích ăn thịt. Còn bạn?"
+    },
+    "sampleNote": "Chỗ trống điền món bạn thích （肉 / 鱼 / 水果…); mẫu 你呢？ là “còn bạn thì sao?”."
+   },
+   "listeningNotes": [
+    "肉 được nói rõ hai lần trong hai câu liên tiếp （喜欢吃肉 / 不太喜欢吃肉） — rất dễ bắt tai.",
+    "太 trong 不太 （不太喜欢） nghĩa là “lắm”: 不太喜欢 = “không thích lắm”."
+   ],
+   "compareNote": "Video này bổ sung 肉 cho bộ.",
+   "timingNote": "Mốc từng câu đo từ phụ đề cháy của bản có phụ đề (sai số khoảng ±1 giây); hai bản dài tương đương (10–11 giây) nên dùng chung một bộ mốc."
+  }
+ ],
+ "surveyLog": [
+  {
+   "code": "CS4-0313, CS4-1501, CS4-1503, CS4-0504, CS4-2205",
+   "decision": "Chọn (bộ 5 video)",
+   "reason": "Cả 5 đã kiểm chứng phát thật 01/12/2026, bản chính và bản phụ đề dài bằng nhau trong sai số làm tròn 1 giây; lời thoại đối chiếu trực tiếp với bản in trên trang chính thức. Phủ 10 từ: 0313 gánh 洗/水果/太/好, 1501 gánh 天气/雨, 1503 gánh 下雨, 0504 gánh 多/大, 2205 gánh 肉."
+  },
+  {
+   "code": "CS4-0401, CS4-0402, CS4-2203, CS4-2204, CS4-2109, CS4-3204, CS4-1915, CS4-3801",
+   "decision": "Đã đối chiếu bản in trực tiếp và đạt, nhường vì giới hạn 5 video",
+   "reason": "Lần lượt bổ sung 水，茶，菜，牛奶，坏，球，热，白 — ghi làm ứng viên đầu tiên nếu chủ dự án duyệt mở rộng bài này (phủ sẽ lên 18/24)."
+  },
+  {
+   "code": "CS4-EXTRA-001",
+   "decision": "Loại (chất lượng)",
+   "reason": "Footage mặc cả tự do ở chợ, dài và nhiều khẩu ngữ địa phương — dưới chuẩn HSK1; 爱 chỉ xuất hiện ở đây nên không tính (đúng tiền lệ đã loại trang này ở HSK2 Bài 5 và Bài 1)."
+  },
+  {
+   "code": "Khảo sát toàn bộ CS4/CS3",
+   "decision": "5 từ không có nguồn",
+   "reason": "笑，花，风，奶奶，鸡蛋： đã tìm theo nhiều cụm từ cụ thể và quét danh mục — chỉ gặp các từ khác chứa cùng chữ （笑话 không có trong hội thoại đã mở, 樱花/碎花，风味儿，鸡蛋 trong tên món 西红柿鸡蛋汤） hoặc không có kết quả nào."
+  },
+  {
+   "code": "Ghi chú quy trình khảo sát",
+   "decision": "Đối chiếu lại toàn bộ trang ứng viên",
+   "reason": "Bản chép của vòng khảo sát tự động kỳ này tiếp tục có chỗ khác bản in thật ở nhiều trang (0313, 0402, 2203, 2204, 3204, 0504). Mọi trang ứng viên dùng cho bài này — cả bộ chính lẫn ứng viên mở rộng — đều đã được mở và đọc lại trực tiếp từ trang chính thức."
+  }
+ ]
+}
