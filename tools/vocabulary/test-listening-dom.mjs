@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 
 const scenario = process.argv[2];
 if (!scenario) {
-  for (const s of ['deep', 'board', 'generic', 'deep2', 'deep3', 'deep4', 'deep5', 'deep6', 'deep7']) {
+  for (const s of ['deep', 'board', 'generic', 'deep2', 'deep3', 'deep4', 'deep5', 'deep6', 'deep7', 'deep8']) {
     execFileSync(process.execPath, [new URL(import.meta.url).pathname, s], { stdio: 'inherit', env: process.env });
   }
   console.log('PASS listening-practice DOM (all scenarios)');
@@ -28,6 +28,7 @@ const hsk1b3Text = fs.readFileSync('data/practice/hz-h1-9e4bde0a04dc.json', 'utf
 const hsk2b5Text = fs.readFileSync('data/practice/hz-h2-05f3747c37f2.json', 'utf8');
 const hsk2b1Text = fs.readFileSync('data/practice/hz-h2-b68721647e72.json', 'utf8');
 const hsk2b2Text = fs.readFileSync('data/practice/hz-h2-412a47f400eb.json', 'utf8');
+const hsk1b4Text = fs.readFileSync('data/practice/hz-h1-c2e211c93ffd.json', 'utf8');
 const dictText = fs.readFileSync('data/pinyin-dict.json', 'utf8');
 const convText = fs.readFileSync('data/vocabulary/conversations-demo.json', 'utf8');
 const urls = {
@@ -40,6 +41,7 @@ const urls = {
   deep5: 'https://example.test/vocabulary.html?practice=hz-h2-05f3747c37f2#practice',
   deep6: 'https://example.test/vocabulary.html?practice=hz-h2-b68721647e72#practice',
   deep7: 'https://example.test/vocabulary.html?practice=hz-h2-412a47f400eb#practice',
+  deep8: 'https://example.test/vocabulary.html?practice=hz-h1-c2e211c93ffd#practice',
 };
 const window = new Window({ url: urls[scenario] });
 const { document } = window;
@@ -62,7 +64,7 @@ if (scenario === 'deep') {
 const respond = text => Promise.resolve({ ok: true, json: async () => JSON.parse(text) });
 globalThis.fetch = url => {
   const u = String(url);
-  if (u.includes('practice/manifest')) return respond(JSON.stringify({ version: 1, lessons: [{ key: 'hz-h2-0f9648e9dded', anchorWordId: 'hz-h2-0ec2a615954f', file: 'data/listening-pilot.json', version: 6 }, { key: 'hz-h1-64d354d405bb', anchorWordId: 'hz-h1-64d354d405bb', file: 'data/practice/hz-h1-64d354d405bb.json', version: 3 }, { key: 'hz-h1-f05455e3c9c0', anchorWordId: 'hz-h1-f05455e3c9c0', file: 'data/practice/hz-h1-f05455e3c9c0.json', version: 2 }, { key: 'hz-h1-9e4bde0a04dc', anchorWordId: 'hz-h1-9e4bde0a04dc', file: 'data/practice/hz-h1-9e4bde0a04dc.json', version: 2 }, { key: 'hz-h2-05f3747c37f2', anchorWordId: 'hz-h2-05f3747c37f2', file: 'data/practice/hz-h2-05f3747c37f2.json', version: 3 }, { key: 'hz-h2-b68721647e72', anchorWordId: 'hz-h2-b68721647e72', file: 'data/practice/hz-h2-b68721647e72.json', version: 1 }, { key: 'hz-h2-412a47f400eb', anchorWordId: 'hz-h2-412a47f400eb', file: 'data/practice/hz-h2-412a47f400eb.json', version: 1 }] }));
+  if (u.includes('practice/manifest')) return respond(JSON.stringify({ version: 1, lessons: [{ key: 'hz-h2-0f9648e9dded', anchorWordId: 'hz-h2-0ec2a615954f', file: 'data/listening-pilot.json', version: 6 }, { key: 'hz-h1-64d354d405bb', anchorWordId: 'hz-h1-64d354d405bb', file: 'data/practice/hz-h1-64d354d405bb.json', version: 3 }, { key: 'hz-h1-f05455e3c9c0', anchorWordId: 'hz-h1-f05455e3c9c0', file: 'data/practice/hz-h1-f05455e3c9c0.json', version: 2 }, { key: 'hz-h1-9e4bde0a04dc', anchorWordId: 'hz-h1-9e4bde0a04dc', file: 'data/practice/hz-h1-9e4bde0a04dc.json', version: 2 }, { key: 'hz-h2-05f3747c37f2', anchorWordId: 'hz-h2-05f3747c37f2', file: 'data/practice/hz-h2-05f3747c37f2.json', version: 3 }, { key: 'hz-h2-b68721647e72', anchorWordId: 'hz-h2-b68721647e72', file: 'data/practice/hz-h2-b68721647e72.json', version: 1 }, { key: 'hz-h2-412a47f400eb', anchorWordId: 'hz-h2-412a47f400eb', file: 'data/practice/hz-h2-412a47f400eb.json', version: 1 }, { key: 'hz-h1-c2e211c93ffd', anchorWordId: 'hz-h1-c2e211c93ffd', file: 'data/practice/hz-h1-c2e211c93ffd.json', version: 1 }] }));
   if (u.includes('hanzii-course')) return respond(courseText);
   if (u.includes('listening-pilot')) return respond(pilotText);
   if (u.includes('hz-h1-64d354d405bb.json')) return respond(hsk1Text);
@@ -71,6 +73,7 @@ globalThis.fetch = url => {
   if (u.includes('hz-h2-05f3747c37f2.json')) return respond(hsk2b5Text);
   if (u.includes('hz-h2-b68721647e72.json')) return respond(hsk2b1Text);
   if (u.includes('hz-h2-412a47f400eb.json')) return respond(hsk2b2Text);
+  if (u.includes('hz-h1-c2e211c93ffd.json')) return respond(hsk1b4Text);
   if (u.includes('pinyin-dict')) return respond(dictText);
   if (u.includes('conversations-demo')) return respond(convText);
   return respond('{}');
@@ -558,4 +561,61 @@ if (scenario === 'deep5') {
   assert.equal(root.lessons['hz-h1-9e4bde0a04dc'], undefined, 'Bai 3 bucket untouched in this scenario');
   assert.equal(root.lessons['hz-h2-0f9648e9dded'], undefined, 'pilot bucket untouched in this scenario');
   console.log('PASS deep5: fifth lesson (HSK 2 · Bài 5) runs through the same module, all videos render fully (per-line and clip modes), per-lesson progress isolation.');
+}
+
+if (scenario === 'deep8') {
+  // Eighth lesson through the same module: HSK 1 · Bài 4 (weather, food, daily life).
+  await waitFor(() => $('.listening-pilot'), 'HSK1 Bai 4 practice module from manifest');
+  const b4 = JSON.parse(hsk1b4Text);
+  assert.ok($('.lp-head').textContent.includes('HSK 1 · Bài 4'), 'Bai 4 lesson title shown');
+  assert.ok($('.listening-pilot').textContent.includes('10/24'), 'Bai 4 header shows its own verified coverage 10/24');
+  assert.equal($$('[data-lp-video]').length, b4.recordings.length, 'Bai 4 set lists every recording in its data');
+  assert.ok($$('[data-lp-video]')[0].textContent.includes('rửa tay'), 'first Bai 4 video is the dinner dialogue (CS4-0313)');
+  assert.ok($('.lp-missing-box') && $('.lp-missing-box').textContent.includes('奶奶'), 'missing words of Bai 4 are listed (incl. 奶奶）');
+  assert.ok(![...$('.lp-missing-box').querySelectorAll('*')].some(n => n.children.length === 0 && n.textContent.trim() === '水果'), 'covered word 水果 no longer listed as missing');
+  assert.ok(!$('.listening-pilot').textContent.includes('undefined'), 'Bai 4 module shows no undefined text');
+  for (let vi = 0; vi < b4.recordings.length; vi++) {
+    $$('[data-lp-video]')[vi].click(); await tick(60);
+    const R = b4.recordings[vi];
+    $('[data-lp-step="3"]').click(); await tick(40);
+    const p3 = $$('.lp-panel').find(p => p.dataset.panel === '3').textContent;
+    for (const ln of R.lines) {
+      assert.ok(p3.includes(ln.zh), `${R.id}: rendered transcript contains “${ln.zh}”`);
+      assert.ok(p3.includes(ln.name), `${R.id}: rendered transcript names speaker ${ln.name}`);
+      assert.ok(p3.includes(ln.vi), `${R.id}: rendered transcript shows the Vietnamese meaning`);
+    }
+    if (R.segmentMode === 'clip') {
+      assert.equal($$('[data-panel="3"] [data-lp-seg]').length, 0, `${R.id}: clip mode renders no per-line buttons`);
+    } else {
+      assert.equal($$('[data-panel="3"] [data-lp-seg]').length, R.lines.length, `${R.id}: every transcript line has its own segment play button`);
+      for (const btn of $$('[data-panel="3"] [data-lp-seg]')) { const ln = R.lines[$$('[data-panel="3"] [data-lp-seg]').indexOf(btn)]; assert.equal(Number(btn.dataset.start), ln.start, `${R.id}: segment button start matches line timing`); assert.equal(Number(btn.dataset.end), ln.end, `${R.id}: segment button end matches line timing`); }
+    }
+    $('[data-lp-step="4"]').click(); await tick(40);
+    const p4 = $$('.lp-panel').find(p => p.dataset.panel === '4').textContent;
+    for (const n of R.repeat) assert.ok(p4.includes(R.lines[n - 1].zh), `${R.id}: repeat step shows chosen line ${n} (1-based)`);
+    $('[data-lp-step="2"]').click(); await tick(40);
+    const p2 = $$('.lp-panel').find(p => p.dataset.panel === '2').textContent;
+    assert.ok(p2.includes(R.gist.q), `${R.id}: gist question renders`);
+    for (const d of R.details) assert.ok(p2.includes(d.q), `${R.id}: detail question renders`);
+    $(`[data-lp-gist="${R.gist.answer}"]`).click(); await tick(40);
+    assert.ok($('.lp-feedback').textContent.includes('Đúng rồi'), `${R.id}: gist answer correct at position ${R.gist.answer}`);
+    $('[data-lp-step="5"]').click(); await tick(40);
+    const p5 = $$('.lp-panel').find(p => p.dataset.panel === '5').textContent;
+    assert.ok(p5.includes(R.task.prompt), `${R.id}: self-speaking prompt renders`);
+    $('[data-lp-sample]').click(); await tick(20);
+    assert.ok(p5.includes(R.task.sampleNote), `${R.id}: self-speaking note renders`);
+    assert.ok(p5.includes(R.task.sample.zh), `${R.id}: self-speaking sample renders`);
+  }
+  $$('[data-lp-video]')[0].click(); await tick(60);
+  $('[data-lp-step="3"]').click(); await tick(40);
+  const wzWord = $$('[data-panel="3"] .wz').find(w => w.textContent.includes('水果'));
+  assert.ok(wzWord, 'Bai 4 transcript exposes tappable words');
+  wzWord.click(); await tick(60);
+  const popup = $('#wzPopup');
+  assert.ok(popup && !popup.hidden, 'word-lookup popup opens from the Bai 4 transcript');
+  const root = savedState();
+  assert.ok(root.lessons['hz-h1-c2e211c93ffd'], 'Bai 4 progress saved under its own lesson key');
+  assert.equal(root.lessons['hz-h1-64d354d405bb'], undefined, 'HSK1 Bai 1 bucket untouched in this scenario');
+  assert.equal(root.lessons['hz-h2-0f9648e9dded'], undefined, 'pilot bucket untouched in this scenario');
+  console.log('PASS deep8: eighth lesson (HSK 1 · Bài 4) runs through the same module, all videos render fully (per-line and clip modes), per-lesson progress isolation.');
 }
