@@ -6,8 +6,10 @@ và không phải tiến độ học của người dùng. Chuẩn làm việc: 
 
 Trạng thái: `chưa làm` · `đang tìm nguồn` · `đang biên soạn` · `đang kiểm tra` · `đã phát hành` · `bị chặn` · `bỏ qua (từ vựng chưa xong)`.
 
-**Hành động đang chờ:** Thực hành HSK1 · Bài 4 đã phát hành và nghiệm thu live xong (PR #122, merge c9fc0fd;
-ghi chép này là commit nối tiếp trên main). Bài tiếp theo theo thứ tự là HSK1 · Bài 5 —
+**Hành động đang chờ:** Thực hành HSK1 · Bài 5 đã biên soạn xong trên VPS (nhánh
+`feature/practice-hsk1-b5`, bộ 5 video phủ 7/24, trạng thái **đang kiểm tra** — chưa phát thử
+video, chưa đo mốc từng câu cho 3 video, chưa thử Android thật). Chờ Bui duyệt đẩy lên GitHub,
+tạo PR và nghiệm thu như các bài trước. Bài tiếp theo theo thứ tự là HSK1 · Bài 6 —
 chỉ làm khi người dùng nhắn “Tiếp tục” lần kế.
 
 | Bài | Khóa bài (từ đầu trang) | Số từ | Từ vựng | Thực hành | Video đã chọn | Độ phủ | Còn thiếu / ghi chú | Kiểm chứng | Commit |
@@ -21,6 +23,7 @@ chỉ làm khi người dùng nhắn “Tiếp tục” lần kế.
 
 | HSK 1 · Bài 3 (Hỏi, nhờ giúp đỡ và gọi điện thoại) | hz-h1-9e4bde0a04dc | 24 | Đã xong (24/24 bài V2, trạng thái deep) | **đã phát hành** | CS4-1402, CS4-1409, CS4-1408, CS4-3101, CS4-3001 (Chinese Station) | 13/24 | Còn thiếu 11 từ: 回 帮 不用 回答 帮忙 说话 请进 奶 树 歌 毛. Ranh giới từ: 话/电 không tính phần trong từ nguyên khối 电话 — 电 chỉ tính ở 手机没电了, 话 chỉ tính ở 我的话; 说话 không tính từ 说汉语 （说 + tân ngữ). Đã loại: CS4-1411 (chỉ +找, nhiều từ khó), CS4-1303 (chỉ +不用), CS4-2115 （帮助 không phải 帮忙）, CS4-1407 (không thêm từ mới), CS4-3002 (chỉ lặp 打电话, tình huống cấp cứu). Chi tiết ở surveyLog của file dữ liệu bài | Cả 5 video đã phát thử trên YouTube: phát được, lời thoại khớp trang nguồn đúng thứ tự, thời lượng 19/17/22/11/9 giây, có tùy chọn nhúng chính thức; cả 5 nghe cả đoạn (chưa đo mốc từng câu). Validator + test DOM render đủ mọi dòng thoại của 5 video, cả 5 bước và popup tra từ đạt. Nghiệm thu trực tiếp trên live (30/10/2026): video 1 phát hết đoạn trong app, transcript/gist/popup （手机 → shǒujī + nghĩa) hiện đúng ở video 1/3/5, hồi quy Bài 2 đạt, không có “undefined”. Chưa thử Android thật; viewport đúng 390px chưa kiểm chứng được (công cụ trình duyệt không hỗ trợ đổi kích thước) — ở kích thước đã xem không tràn ngang | PR #49, merge 2c9121a |
 | HSK 1 · Bài 4 (Thời tiết, ăn uống và sinh hoạt) | hz-h1-c2e211c93ffd | 24 | Đã xong (24/24 bài V2, trạng thái deep, audit đạt cả 24) | **đã phát hành** (PR #122, Bui phê duyệt merge 01/12/2026) | CS4-0313, CS4-1501, CS4-1503, CS4-0504, CS4-2205 (Chinese Station) | 10/24 | Còn thiếu 14 từ: 水 热 爱 球 白 笑 花 茶 菜 风 奶奶 牛奶 鸡蛋 坏. Ranh giới từ: 雨 tính ở 有雨 (danh từ), 下雨 tính riêng; 天气预报 không tính cho 天气; 好 tính ở 太好了/带上好, không tính câu chào công thức; 太 tính cả ở 不太. Đã đối chiếu bản in trực tiếp và đạt nhưng nhường vì giới hạn 5 video (ứng viên mở rộng): CS4-0401 （水）, CS4-0402 （茶）, CS4-2203 （菜 ở 点菜）, CS4-2204 （牛奶）, CS4-2109 （坏）, CS4-3204 （球 ở 打球）, CS4-1915 （热 ở 不冷不热）, CS4-3801 （白 ở 白色的塔） — mở rộng đủ phủ 18/24. 爱 chỉ có ở CS4-EXTRA-001 (footage chợ tự do, loại theo tiền lệ); 笑 花 风 奶奶 鸡蛋 không có trong CS4/CS3 ở dạng độc lập đúng nghĩa. Lưu ý: bản chép khảo sát tự động kỳ này lại sai ở nhiều trang (0313, 0402, 0504, 2203, 2204, 3204) — mọi trang ứng viên đều đã đối chiếu lại trực tiếp với bản in chính thức. Chi tiết ở surveyLog của file dữ liệu bài | Cả 5 video đã phát thử, bản chính và bản phụ đề dài bằng nhau trong sai số làm tròn 1 giây; 2 video nghe từng câu (mốc ±1 giây), 3 video 9 giây nghe cả đoạn. Chưa thử Android thật | PR #122 merge c9fc0fd, Pages #330 success, live khớp byte; trên live: đủ 5 video, phủ 10/24, CS4-0313 nghe câu 8 phát đúng đoạn (0:17), render đủ 8 câu |
+| HSK 1 · Bài 5 (Tính chất, mức độ và hoạt động thường ngày) | hz-h1-2bafadee60b3 | 24 | Đã xong (24/24 bài V2, trạng thái deep) | **đang kiểm tra** (biên soạn trên VPS ngày 04/12/2026, nhánh feature/practice-hsk1-b5, chưa đẩy GitHub) | CS4-1901, CS4-4204, CS4-4103, CS4-4121, CS4-0601 (Chinese Station) | 7/24 | Còn thiếu 17 từ: 小 少 慢 快 贵 老 重 错 不大 不对 重要 做 动 干 忙 远 难. Ranh giới từ: 过 chỉ tính ở trợ từ kinh nghiệm （去过/还没去过）, không tính 经过/通过/超过; 学 chỉ tính ở động từ độc lập （学了几年/刚学了半年）, không tính phần trong 学生/学习/同学/入学; 错 không tính trong 不错; 对 đứng riêng （说对了, câu đáp 对) không tính cho 不对; 小 không tính trong tên riêng 小东门 và tên người 吴小明; 用 không tính trong 日用品; 动 không tính trong 中国移动/动物园; 干 trong 吹干 đọc gān (bổ ngữ “khô”) khác 干 gàn của bài. Đã đọc trực tiếp bản in chính thức và đạt nhưng nhường vì giới hạn 5 video (ứng viên mở rộng): CS4-0604 （难 ở 发音比较难）, CS4-3101 （慢 ở 请您说慢一点）, CS4-3202 （远 ở 远吗？/不远） — mở rộng đủ phủ 10/24; riêng CS4-3202 trang hiện chỉ còn nhúng bản đầy đủ, mã hai bản còn lại đối chiếu từ hồ sơ HSK2 Bài 1 đã phát hành. Đã loại: CS4-2809 (trang chỉ nhúng 1 bản video, hội thoại đàm phán thương mại nhiều từ vượt cấp), CS4-4116 (4/5 bản còn “đang chuẩn bị”, không thêm từ mới), CS4-3301/0501/0502/4112/3203/3401 (không thêm từ mới). Toàn bộ 16 trang ứng viên đều do tác nhân biên soạn mở đọc trực tiếp bản in chính thức — không dùng bản chép khảo sát tự động hay đoạn trích tìm kiếm. Chi tiết ở surveyLog của file dữ liệu bài | Validator test-practice-data đạt (5 video, phủ 7/24); test DOM nghe (test-listening-dom) đạt toàn bộ kịch bản hồi quy khi chạy trên Linux — trên Windows qua SSH test này lỗi sẵn ở khâu tự khởi chạy lại (đường dẫn C:\C:\...), đã xác nhận lỗi có từ trước trên cây sạch, không do đợt này. Cả 5 video nghe cả đoạn (segmentMode clip): mốc câu của CS4-1901/0601 là mốc tham khảo từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video; 3 video còn lại chưa đo mốc từng câu, thời lượng là ước lượng theo độ dài lời thoại (ghi rõ trong durationNote). Chưa phát thử video, chưa thử Android thật | Commit local trên VPS ở nhánh feature/practice-hsk1-b5 (chưa push, chưa tạo PR — chờ Bui duyệt) |
 
 
 ## Bài bị bỏ qua (từ vựng chưa hoàn tất)
@@ -28,6 +31,13 @@ chỉ làm khi người dùng nhắn “Tiếp tục” lần kế.
 (Chưa có — sẽ ghi tại đây khi gặp trong quá trình quét theo thứ tự.)
 
 ## Ghi chú phiên
+
+- 2026-12-04: **Thực hành HSK1 · Bài 5 biên soạn trên VPS** (môi trường làm việc mới: clone tại
+  `C:\Projects\HaziViet` trên VPS Windows, tài khoản MuseStudio). Bộ 5 video CS4-1901/4204/4103/4121/0601
+  phủ 7/24 （过 真 很 用 高 差 学）; 16 trang ứng viên đều mở đọc trực tiếp bản in chính thức.
+  Trạng thái **đang kiểm tra**: validator đạt, test DOM hồi quy đạt (chạy trên Linux; bản Windows
+  qua SSH lỗi sẵn ở khâu tự khởi chạy lại, đã đối chiếu cây sạch). Chưa phát thử video, chưa đo mốc
+  3 video, chưa thử Android thật — cần làm ở khâu nghiệm thu trước khi phát hành.
 
 - 2026-10-30: **Sự cố schema Bài 1–2 và bản sửa.** Người dùng phát hiện bước “Xem lời thoại” chỉ có nghĩa Việt,
   không có câu tiếng Trung; kiểm tra độc lập trên live xác nhận thêm lỗi mất câu hỏi nghe hiểu. Nguyên nhân:
