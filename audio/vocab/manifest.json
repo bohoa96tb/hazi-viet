@@ -60,6 +60,21 @@
       "size_bytes": 1402653,
       "bitrate": "48k",
       "type": "summary"
+    },
+    {
+      "group_id": "hanzii-l1-b05",
+      "file": "audio/vocab/hanzii-l1-b05.mp3",
+      "script": "audio/vocab/scripts/hanzii-l1-b05-summary.txt",
+      "title": "HSK 1 · Bài 5",
+      "words": 24,
+      "status": "ready",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Kore/Charon",
+      "created": "2026-12-09",
+      "duration_sec": 309,
+      "size_bytes": 1852077,
+      "bitrate": "48k",
+      "type": "summary"
     }
   ],
   "purpose": "Nhóm từ đã có MP3 Gemini TTS cho mục Nghe rảnh tay (#audio). Nhóm không có trong manifest hoặc status khác ready thì giao diện tự dùng Web Speech API như cũ.",
