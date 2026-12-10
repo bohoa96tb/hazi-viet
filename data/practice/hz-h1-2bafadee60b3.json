@@ -1,0 +1,883 @@
+{
+ "version": 1,
+ "authorship": {
+  "type": "human-video",
+  "label": "Video người thật có sẵn trên YouTube (không phải giọng AI, không phải giọng đọc của thiết bị).",
+  "voiceLabel": "Giọng người thật trong video (Chinese Station)",
+  "voiceVerification": "Ngày 04/12/2026, trang bài học chính thức của cả 5 video đều còn đủ 5 bản video nhúng (bản đầy đủ, bản phụ đề tiếng Trung, bản pinyin, bản tiếng Nhật, bản không phụ đề) và lời thoại in trên trang khớp với các bản chép đã kiểm chứng trước đây của dự án ở hai video dùng lại (CS4-1901, CS4-0601). Đợt biên soạn này KHÔNG phát thử video bằng trình duyệt trực tiếp và chưa nghiệm thu trong app — vì vậy trạng thái của bài là “đang kiểm tra”; cần phát thử cả 5 video và đo lại thời lượng/mốc câu trước khi phát hành.",
+  "transcriptSource": "Lời thoại lấy nguyên văn từ trang bài học chính thức của Chinese Station cho đúng từng video (CS4-1901, CS4-4204, CS4-4103, CS4-4121, CS4-0601). Toàn bộ 16 trang ứng viên của đợt này đều do chính tác nhân biên soạn mở đọc trực tiếp bản in chính thức ngày 04/12/2026 trước khi dùng — không dùng bản chép của vòng khảo sát tự động, không dùng đoạn trích từ kết quả tìm kiếm.",
+  "vietnamese": "Nghĩa tiếng Việt, câu hỏi, đáp án và gợi ý tự nói do đội ngũ biên soạn của app viết từ nội dung thật của video, trong phạm vi quyền sử dụng dưới đây.",
+  "note": "5 video, hội thoại 4–10 câu; cả 5 đều nghe cả đoạn (segmentMode clip). Mốc từng câu của CS4-1901 và CS4-0601 là mốc tham khảo lấy từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video; ba video còn lại chưa đo mốc từng câu và thời lượng là ước lượng theo độ dài lời thoại (đã ghi rõ trong từng durationNote). Chưa phát thử video, chưa kiểm chứng trên thiết bị Android thật.",
+  "rights": "Video của Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai (Chinese Station): nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi nguồn. App nhúng trình phát YouTube chính thức và ghi nguồn tại từng video; không sao chép, không đăng lại video."
+ },
+ "references": [
+  {
+   "title": "Chinese Station — trang chính thức của loạt CS4 (nguồn lời thoại và video)",
+   "url": "https://www.ch-station.org/index-chinese-station4/"
+  },
+  {
+   "title": "CS4-1901 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-1901/"
+  },
+  {
+   "title": "CS4-4204 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-4204/"
+  },
+  {
+   "title": "CS4-4103 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-4103/"
+  },
+  {
+   "title": "CS4-4121 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-4121/"
+  },
+  {
+   "title": "CS4-0601 — trang bài học chính thức",
+   "url": "https://www.ch-station.org/cs4-0601/"
+  }
+ ],
+ "lesson": {
+  "key": "hz-h1-2bafadee60b3",
+  "firstWordId": "hz-h1-2bafadee60b3",
+  "anchorWordId": "hz-h1-2bafadee60b3",
+  "levelLabel": "HSK 1",
+  "lessonLabel": "HSK 1 · Bài 5",
+  "theme": "Tính chất, mức độ và hoạt động thường ngày",
+  "wordIds": [
+   "hz-h1-2bafadee60b3",
+   "hz-h1-733609098341",
+   "hz-h1-efc194540750",
+   "hz-h1-754e4b61ec92",
+   "hz-h1-22182cf36a90",
+   "hz-h1-eca0ce94b683",
+   "hz-h1-878a1cbed839",
+   "hz-h1-9a887a256484",
+   "hz-h1-b5fd29f3a43f",
+   "hz-h1-9dac1ef58f36",
+   "hz-h1-10ee35f935b7",
+   "hz-h1-42d1804d6de2",
+   "hz-h1-d59b70a3b4f4",
+   "hz-h1-9751baafc5b0",
+   "hz-h1-bee90b36dafe",
+   "hz-h1-777cecc20605",
+   "hz-h1-55ece8459abc",
+   "hz-h1-a2d895dabe7b",
+   "hz-h1-c698571f3769",
+   "hz-h1-109ce02573bf",
+   "hz-h1-972fee5ddec8",
+   "hz-h1-692026ac0c4d",
+   "hz-h1-0bc0aea3e47a",
+   "hz-h1-fa344d8ea348"
+  ],
+  "note": "Bài 5 gồm nhiều tính từ và động từ thường ngày. Bộ video người thật (5 video) phủ 7/24 từ đã xác minh nghe được trong lời thoại: 过，真，很，用，高，差，学. 17 từ còn thiếu: 小，少，慢，快，贵，老，重，错，不大，不对，重要，做，动，干，忙，远，难. Ranh giới từ đã áp dụng: 过 chỉ tính ở trợ từ kinh nghiệm sau động từ （去过/还没去过）, không tính 经过/通过/超过； 真/很 tính ở trạng từ độc lập; 用 tính ở động từ độc lập （要用…付钱，怎么用呢？); 高 tính ở tính từ vị ngữ （楼层不能太高）; 差 tính ở 还差得远呢 “còn kém xa”; 学 tính ở động từ độc lập （学了几年/刚学了半年）, không tính phần trong 学生/学习/同学/入学. Không tính: 错 trong 不错 (từ nguyên khối “khá giỏi”), 对 đứng riêng trong 说对了/đáp 对 (từ của bài là 不对）, 小 trong tên riêng 小东门 và tên người 吴小明，用 trong 日用品，动 trong 中国移动/动物园，干 trong 吹干 (đọc gān, bổ ngữ “khô” — khác 干 gàn “làm việc” của bài). Đã đọc trực tiếp bản in chính thức và đạt nhưng nhường vì giới hạn 5 video (ứng viên mở rộng): CS4-0604 （难 ở 发音比较难）, CS4-3101 （慢 ở 请您说慢一点）, CS4-3202 （远 ở 远吗？/不远） — mở rộng đủ sẽ phủ 10/24; riêng CS4-3202 trang hiện tại chỉ còn nhúng bản đầy đủ, mã hai bản còn lại đối chiếu từ hồ sơ HSK2 Bài 1 đã phát hành."
+ },
+ "prepare": {
+  "focus": "Nghe các đoạn hội thoại ngắn về trải nghiệm đi nước ngoài, ngắm cảnh, dùng thẻ sinh viên, thuê phòng và học tiếng Trung. Nghe từ khóa trước: 去过，真，很，用，高，差，学.",
+  "distractors": [
+   "不错 (CS4-0601) là “khá giỏi” — một từ khác, không tính cho 错 của bài.",
+   "说对了 (CS4-4204) và câu đáp 对 (CS4-4121) là “đúng” đứng trong cụm khác; từ của bài là 不对.",
+   "经过/通过/超过 có chứa 过 nhưng là từ khác; 过 của bài là trợ từ kinh nghiệm đứng sau động từ như 去过.",
+   "学生/学习/同学 có chứa 学 nhưng là từ nguyên khối; 学 của bài là động từ độc lập trong 学了几年/刚学了半年."
+  ]
+ },
+ "recordings": [
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; trang bài học chính thức còn đủ 5 bản video nhúng khi đối chiếu ngày 04/12/2026. Đợt biên soạn này chưa phát thử trực tiếp — cần phát thử ở khâu nghiệm thu trước khi phát hành.",
+   "id": "cs4-1901",
+   "lessonCode": "CS4-1901",
+   "title": "Đã từng đi du lịch nước ngoài chưa?",
+   "situation": "Hai người bạn hỏi nhau về chuyến đi nước ngoài: một người đã từng đi Hàn Quốc trong chuyến đi tốt nghiệp và đi Mỹ, người kia thì chưa từng đi Mỹ.",
+   "sourcePage": "https://www.ch-station.org/cs4-1901/",
+   "watchUrl": "https://www.youtube.com/watch?v=lH7oiPtTe7Y",
+   "videoId": "lH7oiPtTe7Y",
+   "subtitleVideoId": "Bme-kGv40pg",
+   "fullVideoId": "K45S-EdF3rk",
+   "durationSec": 14,
+   "durationNote": "Video 14 giây; hội thoại chiếm gần như toàn bộ video (thời lượng đối chiếu từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video)",
+   "goal": "Nghe và nắm được: mỗi người đã từng đi nước nào, ai chưa từng đi Mỹ.",
+   "prepWords": [
+    {
+     "zh": "国外",
+     "vi": "nước ngoài"
+    },
+    {
+     "zh": "旅游",
+     "vi": "du lịch"
+    },
+    {
+     "zh": "毕业旅行",
+     "vi": "chuyến đi tốt nghiệp"
+    }
+   ],
+   "addsNewWords": [
+    "过"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Video ngắn, các câu nối nhau nhanh nên nghe cả đoạn; mốc từng câu trong lời thoại là mốc tham khảo lấy từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video.",
+   "gist": {
+    "q": "Hai người đã từng đi những nơi nào?",
+    "options": [
+     "Cả hai đều đã đi Hàn Quốc",
+     "Một người đã đi Hàn Quốc, một người đã đi Mỹ",
+     "Cả hai đều chưa từng ra nước ngoài"
+    ],
+    "answer": 1,
+    "explain": "Sơn Bản nói 毕业旅行去过韩国 (chuyến đi tốt nghiệp đã đi Hàn Quốc), Lý Đại Vũ nói 我去过美国 (tôi đã đi Mỹ)."
+   },
+   "details": [
+    {
+     "q": "Ai chưa từng đi Mỹ?",
+     "options": [
+      "Lý Đại Vũ",
+      "Sơn Bản",
+      "Cả hai đều đã đi Mỹ"
+     ],
+     "answer": 1,
+     "a": "Sơn Bản",
+     "explain": "Sơn Bản nói 我还没去过美国呢 — tôi chưa từng đi Mỹ. Còn Lý Đại Vũ đã đi Mỹ rồi."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "你去过国外旅游吗？",
+     "vi": "Bạn đã từng đi du lịch nước ngoài chưa?",
+     "start": 0,
+     "end": 3,
+     "words": [
+      "hz-h1-9dac1ef58f36"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "山本",
+     "zh": "毕业旅行去过韩国。你呢？",
+     "vi": "Chuyến đi tốt nghiệp tôi đã đi Hàn Quốc. Còn bạn?",
+     "start": 3,
+     "end": 7,
+     "words": [
+      "hz-h1-9dac1ef58f36"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "我去过美国。",
+     "vi": "Tôi đã đi Mỹ.",
+     "start": 7,
+     "end": 9.5,
+     "words": [
+      "hz-h1-9dac1ef58f36"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "山本",
+     "zh": "是吗，我还没去过美国呢。",
+     "vi": "Vậy à, tôi chưa từng đi Mỹ.",
+     "start": 9.5,
+     "end": 13.5,
+     "words": [
+      "hz-h1-9dac1ef58f36"
+     ]
+    }
+   ],
+   "repeat": [
+    4
+   ],
+   "task": {
+    "prompt": "Hỏi bạn mình đã từng đến một nơi nào đó chưa.",
+    "frame": "你去过___吗？",
+    "sample": {
+     "zh": "你去过美国吗？",
+     "vi": "Bạn đã từng đi Mỹ chưa？"
+    },
+    "sampleNote": "Đặt 过 ngay sau động từ để hỏi kinh nghiệm “đã từng”; trả lời phủ định dùng 还没…过."
+   },
+   "listeningNotes": [
+    "过 đứng sau động từ （去过） là trợ từ kinh nghiệm “đã từng” — cả 4 câu đều có mẫu này.",
+    "Chưa từng thì nói 还没去过 — 没 phủ định kinh nghiệm, khác với 不."
+   ],
+   "compareNote": "Video này cũng đã dùng ở HSK2 Bài 1 cho chính từ 过； ở bài này nó là video mở đầu.",
+   "timingNote": "Nghe cả đoạn; mốc câu là mốc tham khảo từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video, không đo lại trong đợt này."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; trang bài học chính thức còn đủ 5 bản video nhúng khi đối chiếu ngày 04/12/2026. Đợt biên soạn này chưa phát thử trực tiếp — cần phát thử ở khâu nghiệm thu trước khi phát hành.",
+   "id": "cs4-4204",
+   "lessonCode": "CS4-4204",
+   "title": "Vạn Lý Trường Thành thật hùng vĩ",
+   "situation": "Hai người đứng ngắm Vạn Lý Trường Thành: khen cảnh hùng vĩ, hỏi các mùa khác có đẹp không, và nghe nói mùa đông ở đây rất lạnh, phải mặc thật nhiều.",
+   "sourcePage": "https://www.ch-station.org/cs4-4204/",
+   "watchUrl": "https://www.youtube.com/watch?v=6LdJn-X0ZNw",
+   "videoId": "6LdJn-X0ZNw",
+   "subtitleVideoId": "FNMZgqlfi9U",
+   "fullVideoId": "Ro3JcSfZWRc",
+   "durationSec": 30,
+   "durationNote": "Thời lượng khoảng 30 giây — ước lượng theo độ dài lời thoại, chưa đo trực tiếp trên trình phát trong đợt này; hội thoại chiếm toàn bộ video",
+   "goal": "Nghe và nắm được: hai người khen Trường Thành thế nào, và mùa đông ở đó ra sao.",
+   "prepWords": [
+    {
+     "zh": "壮丽",
+     "vi": "hùng vĩ"
+    },
+    {
+     "zh": "季节",
+     "vi": "mùa"
+    },
+    {
+     "zh": "下雪",
+     "vi": "tuyết rơi"
+    },
+    {
+     "zh": "爬",
+     "vi": "leo"
+    }
+   ],
+   "addsNewWords": [
+    "真",
+    "很"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Nghe cả đoạn; đợt này chưa đo mốc từng câu nên mọi dòng thoại đều trỏ về toàn bộ đoạn.",
+   "gist": {
+    "q": "Hai người đang nói về điều gì?",
+    "options": [
+     "Vạn Lý Trường Thành đẹp và mùa đông ở đó rất lạnh",
+     "Đường lên Trường Thành đang bị đóng",
+     "Vé vào Trường Thành rất đắt"
+    ],
+    "answer": 0,
+    "explain": "Câu đầu khen 长城真壮丽啊 (Trường Thành thật hùng vĩ), cuối đoạn nói mùa đông 确实很冷 (lạnh thật), phải mặc nhiều."
+   },
+   "details": [
+    {
+     "q": "Trường Thành được gọi là gì?",
+     "options": [
+      "Một trong tám kỳ quan thế giới",
+      "Công trình dài nhất châu Á",
+      "Nơi lạnh nhất Trung Quốc"
+     ],
+     "answer": 0,
+     "a": "Một trong tám kỳ quan thế giới",
+     "explain": "Trương Lệ Lệ nói 长城号称世界八大奇迹之一 — được gọi là một trong tám kỳ quan thế giới."
+    },
+    {
+     "q": "Mùa đông leo Trường Thành thì sao?",
+     "options": [
+      "Không lạnh lắm",
+      "Rất lạnh, nhất định phải mặc nhiều",
+      "Không có tuyết nên dễ leo"
+     ],
+     "answer": 1,
+     "a": "Rất lạnh, nhất định phải mặc nhiều",
+     "explain": "Câu cuối: 确实很冷，一定要多穿点儿 — lạnh thật, nhất định phải mặc nhiều vào."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "长城真壮丽啊！",
+     "vi": "Trường Thành thật hùng vĩ!",
+     "start": 0,
+     "end": 30,
+     "words": [
+      "hz-h1-878a1cbed839"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "张丽丽",
+     "zh": "是啊！长城号称世界八大奇迹之一呢。",
+     "vi": "Đúng vậy! Trường Thành được gọi là một trong tám kỳ quan thế giới đấy.",
+     "start": 0,
+     "end": 30,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "除了夏天，长城别的季节也这么漂亮吗？",
+     "vi": "Ngoài mùa hè, các mùa khác Trường Thành cũng đẹp thế này à?",
+     "start": 0,
+     "end": 30,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "张丽丽",
+     "zh": "嗯……冬天也漂亮。到了下雪的季节，青砖白雪，别有风味儿。",
+     "vi": "Ừ… mùa đông cũng đẹp. Đến mùa tuyết rơi, gạch xanh tuyết trắng, có một vẻ rất riêng.",
+     "start": 0,
+     "end": 30,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "铃木优美",
+     "zh": "哦！那冬天爬长城一定很冷吧！",
+     "vi": "Ồ! Vậy mùa đông leo Trường Thành chắc lạnh lắm nhỉ!",
+     "start": 0,
+     "end": 30,
+     "words": [
+      "hz-h1-754e4b61ec92"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "张丽丽",
+     "zh": "你说对了。确实很冷，一定要多穿点儿。",
+     "vi": "Bạn nói đúng rồi. Lạnh thật đấy, nhất định phải mặc nhiều vào.",
+     "start": 0,
+     "end": 30,
+     "words": [
+      "hz-h1-754e4b61ec92"
+     ]
+    }
+   ],
+   "repeat": [
+    6
+   ],
+   "task": {
+    "prompt": "Khen một cảnh đẹp làm bạn thật sự ấn tượng.",
+    "frame": "___真___啊！",
+    "sample": {
+     "zh": "长城真壮丽啊！",
+     "vi": "Trường Thành thật hùng vĩ！"
+    },
+    "sampleNote": "真 + tính từ + 啊 là mẫu cảm thán “thật … quá!”; thay tính từ khác như 漂亮， 大 vào giữa."
+   },
+   "listeningNotes": [
+    "真 đứng trước tính từ （真壮丽） nghĩa là “thật” — nhấn mạnh cảm thán.",
+    "很冷 xuất hiện hai lần: 一定很冷吧 và 确实很冷.",
+    "你说对了 nghĩa là “bạn nói đúng rồi” — 对 ở đây đứng trong cụm 说对， không phải từ 不对 của bài."
+   ],
+   "compareNote": "Video này bổ sung cặp trạng từ mức độ 真/很 cho bộ; các video khác trong bộ không có 真.",
+   "timingNote": "Nghe cả đoạn; chưa đo mốc từng câu trong đợt này — mọi dòng thoại trỏ về toàn bộ đoạn, thời lượng là ước lượng."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; trang bài học chính thức còn đủ 5 bản video nhúng khi đối chiếu ngày 04/12/2026. Đợt biên soạn này chưa phát thử trực tiếp — cần phát thử ở khâu nghiệm thu trước khi phát hành.",
+   "id": "cs4-4103",
+   "lessonCode": "CS4-4103",
+   "title": "Cách dùng thẻ Nhất Tạp Thông ở nhà ăn",
+   "situation": "Ở nhà ăn lớn nhất của trường, một bạn hướng dẫn bạn mới cách trả tiền bằng thẻ “Nhất Tạp Thông”: nạp tiền trước, quẹt thẻ khi trả, và làm thẻ ở Trung tâm thẻ sinh viên.",
+   "sourcePage": "https://www.ch-station.org/cs4-4103/",
+   "watchUrl": "https://www.youtube.com/watch?v=C0e0ELR1ics",
+   "videoId": "C0e0ELR1ics",
+   "subtitleVideoId": "JDW7FO43T1c",
+   "fullVideoId": "TpD4YQ9j-7Q",
+   "durationSec": 38,
+   "durationNote": "Thời lượng khoảng 38 giây — ước lượng theo độ dài lời thoại, chưa đo trực tiếp trên trình phát trong đợt này; hội thoại chiếm toàn bộ video",
+   "goal": "Nghe và nắm được: ăn ở nhà ăn thì trả tiền bằng gì, dùng thẻ thế nào, làm thẻ ở đâu.",
+   "prepWords": [
+    {
+     "zh": "一卡通",
+     "vi": "thẻ “một thẻ thông” (thẻ sinh viên đa năng)"
+    },
+    {
+     "zh": "付钱",
+     "vi": "trả tiền"
+    },
+    {
+     "zh": "存",
+     "vi": "nạp, gửi (tiền)"
+    },
+    {
+     "zh": "刷",
+     "vi": "quẹt (thẻ)"
+    }
+   ],
+   "addsNewWords": [
+    "用"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Nghe cả đoạn; đợt này chưa đo mốc từng câu nên mọi dòng thoại đều trỏ về toàn bộ đoạn.",
+   "gist": {
+    "q": "Đoạn hội thoại hướng dẫn điều gì?",
+    "options": [
+     "Cách mua vé tàu về quê",
+     "Cách mượn sách ở thư viện",
+     "Cách dùng thẻ Nhất Tạp Thông để trả tiền ăn"
+    ],
+    "answer": 2,
+    "explain": "Lý Đại Vũ nói ăn ở đây 要用“一卡通”付钱 — phải dùng thẻ Nhất Tạp Thông để trả tiền, rồi giải thích cách dùng."
+   },
+   "details": [
+    {
+     "q": "Trước khi dùng thẻ, cần làm gì?",
+     "options": [
+      "Nạp tiền vào thẻ trước",
+      "Đổi mật khẩu của thẻ",
+      "Chụp ảnh thẻ"
+     ],
+     "answer": 0,
+     "a": "Nạp tiền vào thẻ trước",
+     "explain": "Câu 5: 你要预先在里面存一些钱 — bạn phải nạp sẵn một ít tiền vào thẻ."
+    },
+    {
+     "q": "Muốn làm thẻ Nhất Tạp Thông thì đi đâu?",
+     "options": [
+      "Đến nhà ăn lớn nhất",
+      "Đến Trung tâm thẻ sinh viên",
+      "Đến ký túc xá"
+     ],
+     "answer": 1,
+     "a": "Đến Trung tâm thẻ sinh viên",
+     "explain": "Câu 7: 办理一卡通要去学生卡务中心 — làm thẻ thì đến Trung tâm thẻ sinh viên."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "这里是北外最大的餐厅，有很多好吃的。",
+     "vi": "Đây là nhà ăn lớn nhất của Bắc Ngoại, có nhiều món ngon.",
+     "start": 0,
+     "end": 38,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "如果我在这里吃饭，要怎么付钱呢？",
+     "vi": "Nếu tôi ăn ở đây thì trả tiền thế nào?",
+     "start": 0,
+     "end": 38,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "在这里吃饭要用“一卡通”付钱，就是这样的卡。",
+     "vi": "Ăn ở đây phải dùng thẻ “Nhất Tạp Thông” để trả tiền, là cái thẻ như thế này.",
+     "start": 0,
+     "end": 38,
+     "words": [
+      "hz-h1-fa344d8ea348"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "一卡通？怎么用呢？",
+     "vi": "Nhất Tạp Thông? Dùng thế nào?",
+     "start": 0,
+     "end": 38,
+     "words": [
+      "hz-h1-fa344d8ea348"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "你要预先在里面存一些钱，付款的时候在机器上刷一下，就可以了。",
+     "vi": "Bạn phải nạp sẵn một ít tiền vào trong, lúc trả tiền thì quẹt thẻ lên máy là được.",
+     "start": 0,
+     "end": 38,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "原来是这样。那要在哪里办理一卡通呢？",
+     "vi": "Thì ra là vậy. Thế làm thẻ ở đâu?",
+     "start": 0,
+     "end": 38,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "李大宇",
+     "zh": "办理一卡通要去学生卡务中心。那我现在就带你去吧。",
+     "vi": "Làm thẻ thì đến Trung tâm thẻ sinh viên. Vậy bây giờ tôi dẫn bạn đi nhé.",
+     "start": 0,
+     "end": 38,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "那太谢谢你了。",
+     "vi": "Vậy cảm ơn bạn nhiều nhé.",
+     "start": 0,
+     "end": 38,
+     "words": []
+    }
+   ],
+   "repeat": [
+    4
+   ],
+   "task": {
+    "prompt": "Hỏi cách dùng một đồ vật bạn chưa biết dùng.",
+    "frame": "___？怎么用呢？",
+    "sample": {
+     "zh": "一卡通？怎么用呢？",
+     "vi": "Thẻ Nhất Tạp Thông？ Dùng thế nào？"
+    },
+    "sampleNote": "怎么用呢？ là câu hỏi cách dùng ngắn gọn; thay tên đồ vật khác vào trước."
+   },
+   "listeningNotes": [
+    "用 xuất hiện hai lần với đúng nghĩa “dùng”: 要用…付钱 (phải dùng … để trả tiền) và 怎么用呢？ (dùng thế nào?).",
+    "刷一下 nghĩa là “quẹt (thẻ) một cái” — động từ + 一下 chỉ làm nhẹ một lần."
+   ],
+   "compareNote": "Cùng bối cảnh thẻ sinh viên với CS4-4105 đã dùng ở HSK2 Bài 5, nhưng video này gánh từ 用 của bài 5.",
+   "timingNote": "Nghe cả đoạn; chưa đo mốc từng câu trong đợt này — mọi dòng thoại trỏ về toàn bộ đoạn, thời lượng là ước lượng."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; trang bài học chính thức còn đủ 5 bản video nhúng khi đối chiếu ngày 04/12/2026. Đợt biên soạn này chưa phát thử trực tiếp — cần phát thử ở khâu nghiệm thu trước khi phát hành.",
+   "id": "cs4-4121",
+   "lessonCode": "CS4-4121",
+   "title": "Thuê một căn phòng",
+   "situation": "Một bạn đến công ty cho thuê nhà và nêu yêu cầu: ở một mình, một phòng ngủ một phòng vệ sinh, gần trường hoặc gần ga tàu điện, có đồ đạc cơ bản, phòng hướng nắng, thông gió tốt và tầng không được quá cao.",
+   "sourcePage": "https://www.ch-station.org/cs4-4121/",
+   "watchUrl": "https://www.youtube.com/watch?v=G7qUb42hOYA",
+   "videoId": "G7qUb42hOYA",
+   "subtitleVideoId": "CLuTiRfV7g0",
+   "fullVideoId": "ezIHYCBXIUo",
+   "durationSec": 45,
+   "durationNote": "Thời lượng khoảng 45 giây — ước lượng theo độ dài lời thoại, chưa đo trực tiếp trên trình phát trong đợt này; hội thoại chiếm toàn bộ video",
+   "goal": "Nghe và nắm được: vị khách muốn thuê phòng kiểu gì và có những yêu cầu nào.",
+   "prepWords": [
+    {
+     "zh": "租",
+     "vi": "thuê"
+    },
+    {
+     "zh": "家具",
+     "vi": "đồ đạc trong nhà"
+    },
+    {
+     "zh": "楼层",
+     "vi": "tầng (của tòa nhà)"
+    },
+    {
+     "zh": "向阳",
+     "vi": "hướng nắng"
+    }
+   ],
+   "addsNewWords": [
+    "高"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Nghe cả đoạn; đợt này chưa đo mốc từng câu nên mọi dòng thoại đều trỏ về toàn bộ đoạn.",
+   "gist": {
+    "q": "Vị khách đang làm gì?",
+    "options": [
+     "Mua một căn nhà",
+     "Nêu yêu cầu để thuê một căn phòng",
+     "Trả phòng khách sạn"
+    ],
+    "answer": 1,
+    "explain": "Khách nói 我想租一间房子 (tôi muốn thuê một căn phòng) rồi lần lượt nêu các yêu cầu về phòng."
+   },
+   "details": [
+    {
+     "q": "Khách muốn thuê kiểu phòng nào?",
+     "options": [
+      "Thuê chung với người khác cho rẻ",
+      "Một phòng ngủ, một phòng vệ sinh, ở một mình",
+      "Phòng tập thể nhiều giường"
+     ],
+     "answer": 1,
+     "a": "Một phòng ngủ, một phòng vệ sinh, ở một mình",
+     "explain": "Khách nói 我想自己租，一室一卫的房子就行 — tôi muốn thuê một mình, phòng một ngủ một vệ sinh là được."
+    },
+    {
+     "q": "Về tầng nhà, khách yêu cầu gì?",
+     "options": [
+      "Tầng không được quá cao",
+      "Tầng càng cao càng tốt",
+      "Phải đúng tầng cao nhất"
+     ],
+     "answer": 0,
+     "a": "Tầng không được quá cao",
+     "explain": "Câu cuối: 另外楼层不能太高 — ngoài ra tầng không được quá cao."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "职员",
+     "zh": "你好，请问有什么可以帮您的？",
+     "vi": "Xin chào, tôi có thể giúp gì cho bạn?",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "我想租一间房子。",
+     "vi": "Tôi muốn thuê một căn phòng.",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "职员",
+     "zh": "请问您是想合租还是自己租？",
+     "vi": "Bạn muốn thuê chung hay thuê một mình?",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "我想自己租，一室一卫的房子就行。",
+     "vi": "Tôi muốn thuê một mình, phòng một phòng ngủ một phòng vệ sinh là được.",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "职员",
+     "zh": "好的，请问您想租位于哪里的房子呢？",
+     "vi": "Được ạ, bạn muốn thuê nhà ở khu vực nào?",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "我想找距离学校近点的房子，或者靠近地铁站的。",
+     "vi": "Tôi muốn tìm nhà gần trường, hoặc gần ga tàu điện ngầm.",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "职员",
+     "zh": "需要带家具吗？",
+     "vi": "Có cần kèm đồ đạc không?",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "对，要有基本的家具。",
+     "vi": "Đúng, cần có đồ đạc cơ bản.",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "职员",
+     "zh": "您还有什么具体要求吗？",
+     "vi": "Bạn còn yêu cầu cụ thể nào nữa không?",
+     "start": 0,
+     "end": 45,
+     "words": []
+    },
+    {
+     "speaker": "N",
+     "name": "山本翔大",
+     "zh": "嗯，房间的位置要向阳，通风要好，另外楼层不能太高。",
+     "vi": "Ừm, vị trí phòng phải hướng nắng, thông gió phải tốt, ngoài ra tầng không được quá cao.",
+     "start": 0,
+     "end": 45,
+     "words": [
+      "hz-h1-bee90b36dafe"
+     ]
+    }
+   ],
+   "repeat": [
+    10
+   ],
+   "task": {
+    "prompt": "Nói một yêu cầu về căn phòng bạn muốn thuê.",
+    "frame": "另外，___不能太___。",
+    "sample": {
+     "zh": "另外，楼层不能太高。",
+     "vi": "Ngoài ra, tầng không được quá cao."
+    },
+    "sampleNote": "不能太 + tính từ nghĩa là “không được quá …”; thay tính từ khác như 远， 贵 vào cuối câu."
+   },
+   "listeningNotes": [
+    "高 ở câu cuối （楼层不能太高） là tính từ độc lập “cao” — đúng nghĩa của bài.",
+    "对 ở câu 8 chỉ là “đúng” xác nhận — không phải từ 不对 của bài nên không tính."
+   ],
+   "compareNote": "Video này là video dài nhất của bộ (10 câu) và là video duy nhất gánh từ 高.",
+   "timingNote": "Nghe cả đoạn; chưa đo mốc từng câu trong đợt này — mọi dòng thoại trỏ về toàn bộ đoạn, thời lượng là ước lượng."
+  },
+  {
+   "kind": "youtube",
+   "channel": "cnstation",
+   "sourceName": "Chinese Station — Chinese Station 4 （関西大学中国語教材研究会）",
+   "voiceLabel": "Người thật đóng hội thoại — các diễn viên của Chinese Station",
+   "rights": "© Nhóm nghiên cứu giáo trình tiếng Trung Đại học Kansai / Chinese Station （関西大学中国語教材研究会）. Nhóm tác giả cấm dùng thương mại, khuyến khích tạo học liệu và yêu cầu ghi credit; app nhúng trình phát YouTube chính thức, không tải lại hay đăng lại video.",
+   "access": "Miễn phí trên YouTube; trang bài học chính thức còn đủ 5 bản video nhúng khi đối chiếu ngày 04/12/2026. Đợt biên soạn này chưa phát thử trực tiếp — cần phát thử ở khâu nghiệm thu trước khi phát hành.",
+   "id": "cs4-0601",
+   "lessonCode": "CS4-0601",
+   "title": "Được khen tiếng Trung",
+   "situation": "Một bạn khen bạn mình nói tiếng Trung thật giỏi; người được khen khiêm tốn đáp là còn kém xa, và cho biết mình mới học tiếng Trung được nửa năm.",
+   "sourcePage": "https://www.ch-station.org/cs4-0601/",
+   "watchUrl": "https://www.youtube.com/watch?v=aBPIqSH6iws",
+   "videoId": "aBPIqSH6iws",
+   "subtitleVideoId": "gKIPqJCCGtk",
+   "fullVideoId": "czXSB2XDzmI",
+   "durationSec": 9,
+   "durationNote": "Video 9 giây; hội thoại chiếm gần như toàn bộ video (thời lượng đối chiếu từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video)",
+   "goal": "Nghe và nắm được: người được khen đã học tiếng Trung bao lâu và tự đánh giá thế nào.",
+   "prepWords": [
+    {
+     "zh": "不错",
+     "vi": "khá giỏi, khá tốt"
+    },
+    {
+     "zh": "半年",
+     "vi": "nửa năm"
+    }
+   ],
+   "addsNewWords": [
+    "差",
+    "学"
+   ],
+   "segmentMode": "clip",
+   "segmentNote": "Video chỉ 9 giây, các câu nối nhau nhanh nên nghe cả đoạn; mốc từng câu trong lời thoại là mốc tham khảo lấy từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video.",
+   "gist": {
+    "q": "Đoạn hội thoại nói về điều gì?",
+    "options": [
+     "Việc học tiếng Trung mới nửa năm và còn kém xa",
+     "Kế hoạch đi du lịch Trung Quốc",
+     "Một kỳ thi tiếng Trung sắp tới"
+    ],
+    "answer": 0,
+    "explain": "Điền Trung đáp 哪儿啊，还差得远呢 (đâu có, còn kém xa) và 我刚学了半年 (tôi mới học nửa năm)."
+   },
+   "details": [
+    {
+     "q": "Người được khen đã học tiếng Trung bao lâu?",
+     "options": [
+      "Hai năm",
+      "Nửa năm",
+      "Bốn năm"
+     ],
+     "answer": 1,
+     "a": "Nửa năm",
+     "explain": "Câu cuối: 我刚学了半年 — tôi mới học được nửa năm."
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "你汉语说得真不错。",
+     "vi": "Tiếng Trung của bạn nói thật giỏi.",
+     "start": 0,
+     "end": 2,
+     "words": [
+      "hz-h1-878a1cbed839"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "哪儿啊，还差得远呢。",
+     "vi": "Đâu có, còn kém xa lắm.",
+     "start": 2,
+     "end": 5,
+     "words": [
+      "hz-h1-efc194540750"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "李月",
+     "zh": "你学了几年汉语了？",
+     "vi": "Bạn học tiếng Trung mấy năm rồi?",
+     "start": 5,
+     "end": 7,
+     "words": [
+      "hz-h1-972fee5ddec8"
+     ]
+    },
+    {
+     "speaker": "N",
+     "name": "田中",
+     "zh": "我刚学了半年。",
+     "vi": "Tôi mới học nửa năm.",
+     "start": 7,
+     "end": 8.5,
+     "words": [
+      "hz-h1-972fee5ddec8"
+     ]
+    }
+   ],
+   "repeat": [
+    2
+   ],
+   "task": {
+    "prompt": "Khiêm tốn đáp lại khi được khen.",
+    "frame": "哪儿啊，还___得远呢。",
+    "sample": {
+     "zh": "哪儿啊，还差得远呢。",
+     "vi": "Đâu có, còn kém xa lắm."
+    },
+    "sampleNote": "差得远 nghĩa là “còn kém xa”; cả câu là mẫu đáp khiêm tốn rất thường gặp khi được khen."
+   },
+   "listeningNotes": [
+    "差 trong 还差得远呢 là “kém, thiếu” độc lập — đúng nghĩa của bài.",
+    "学 là động từ độc lập trong cả hai câu cuối: 你学了几年汉语了？ và 我刚学了半年。",
+    "错 trong 不错 thuộc từ nguyên khối 不错 “khá giỏi” — không tính cho 错 của bài."
+   ],
+   "compareNote": "Video này cũng đã dùng ở HSK2 Bài 1 (cho các từ của bài đó); ở bài này nó gánh 差 và 学.",
+   "timingNote": "Nghe cả đoạn; mốc câu là mốc tham khảo từ dữ liệu đã kiểm chứng của HSK2 Bài 1 cho cùng video, không đo lại trong đợt này."
+  }
+ ],
+ "surveyLog": [
+  {
+   "code": "CS4-1901, CS4-4204, CS4-4103, CS4-4121, CS4-0601",
+   "decision": "Chọn (bộ 5 video)",
+   "reason": "Cả 5 trang đều đã được mở đọc trực tiếp bản in chính thức ngày 04/12/2026; mỗi trang còn đủ 5 bản video nhúng. Phủ 7 từ: 1901 gánh 过， 4204 gánh 真/很， 4103 gánh 用， 4121 gánh 高， 0601 gánh 差/学. Chưa phát thử video trong đợt này — trạng thái đang kiểm tra."
+  },
+  {
+   "code": "CS4-0604, CS4-3101, CS4-3202",
+   "decision": "Đã đọc trực tiếp bản in chính thức và đạt, nhường vì giới hạn 5 video",
+   "reason": "Lần lượt bổ sung 难 （发音比较难）, 慢 （请您说慢一点）, 远 （远吗？/不远。很近。） — ghi làm ứng viên đầu tiên nếu chủ dự án duyệt mở rộng bài này (phủ sẽ lên 10/24). Riêng CS4-3202: trang hiện tại chỉ còn nhúng bản đầy đủ; mã bản không phụ đề và bản phụ đề đối chiếu từ hồ sơ HSK2 Bài 1 đã phát hành (RbxafnQe60c / JXUFncCT1Kk / bản đầy đủ 8s-69R-YwOU)."
+  },
+  {
+   "code": "CS4-2809",
+   "decision": "Loại (chỉ có một bản video; từ vựng nặng)",
+   "reason": "Đã đọc trực tiếp: hội thoại đàm phán thương mại （报价单， 上涨百分之五…), nhiều từ vượt xa cấp bài; trang chỉ nhúng đúng 1 bản video nên không có bản phụ đề tiếng Trung riêng theo schema. Có 小 （小一点） và 高 （高了） nhưng không dùng được."
+  },
+  {
+   "code": "CS4-4116",
+   "decision": "Loại (chưa đủ bản video; không thêm từ mới)",
+   "reason": "Đã đọc trực tiếp: chỉ bản đầy đủ sẵn sàng, 4 bản còn lại trang ghi “đang chuẩn bị”. Lời thoại cũng không có từ mới của bài （动 chỉ nằm trong tên công ty 中国移动）."
+  },
+  {
+   "code": "CS4-3301, CS4-0501, CS4-0502, CS4-4112, CS4-3203, CS4-3401",
+   "decision": "Loại (không thêm từ mới của bài)",
+   "reason": "Đã đọc trực tiếp cả 6 trang: CS4-3301 （用 chỉ trong 日用品）, CS4-0501 và CS4-0502 (không có từ của bài), CS4-4112 （学 chỉ trong 入学/同学）, CS4-3203 （学 chỉ trong 学生/留学生； 用 trong 不用了 đã có nguồn sạch hơn ở CS4-4103), CS4-3401 （小 chỉ trong tên riêng 小东门； 过 chỉ trong 经过/通过； 对 đứng riêng không phải 不对）."
+  }
+ ]
+}
