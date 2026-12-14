@@ -389,8 +389,12 @@ def stretch_part4_pauses_wav(
     target_sec: float = 3.0,
     tail_fraction: float = 0.25,
 ) -> dict[str, Any]:
-    """Locally inspect and stretch ONLY the Part 4 (Female VI -> Male ZH) reflex pauses < min_ok_sec to target_sec."""
-    total_dur, all_silences = detect_silences_wav(wav_in, noise_db=-38.0, min_silence_sec=0.25)
+    """Locally locate and stretch ONLY the Part 4 (Female VI -> Male ZH) reflex pauses < min_ok_sec to target_sec.
+
+    Uses utterance-level F0 contrast + dynamic programming over consecutive spacing (2.5s..7.8s)
+    anchored immediately before the outro, so high-tone Mandarin answers never cause drift into Part 3.
+    """
+    total_dur, all_silences = detect_silences_wav(wav_in, noise_db=-38.0, min_silence_sec=0.35)
 
     with wave.open(str(wav_in), "rb") as wf:
         params = wf.getparams()
@@ -401,31 +405,75 @@ def stretch_part4_pauses_wav(
     n_frames = len(raw_frames) // bytes_per_frame
     samples = struct.unpack(f"<{n_frames}h", raw_frames)
 
-    # Search in the tail region where Part 4 + Outro live
-    window_start = max(0.0, total_dur * (1.0 - tail_fraction))
-    tail_sils = [(s, e, d) for (s, e, d) in all_silences if s >= window_start]
+    win = max(0.0, total_dur - 75.0)
+    tsils = [(s, e, d) for (s, e, d) in all_silences if s >= win and e <= total_dur - 0.15]
 
-    # Classify speech segments before and after each silence as FEMALE (>=165Hz) or MALE (<155Hz)
-    # A Part 4 reflex pause is a silence where preceding speech is FEMALE (VI prompt)
-    # and following speech is MALE (ZH answer).
-    transitions: list[tuple[float, float, float]] = []
-    prev_end = window_start
-    for idx, (s, e, d) in enumerate(tail_sils):
-        next_start = tail_sils[idx + 1][0] if idx + 1 < len(tail_sils) else total_dur
-        if d < 0.50:
-            prev_end = e
+    utts: list[tuple[float, float, float, tuple[float, float, float] | None]] = []
+    pe = win
+    for s, e, d in tsils:
+        if s - pe >= 0.25:
+            utts.append((pe, s, _estimate_f0_hz(samples, sr, pe, s), (s, e, d)))
+        pe = e
+    if total_dur - pe >= 0.25:
+        utts.append((pe, total_dur, _estimate_f0_hz(samples, sr, pe, total_dur), None))
+
+    # Anchor end of Part 4: last male-pitched utterance ending at least 6.5s before EOF (before outro)
+    last_ans_idx = max(0, len(utts) - 1)
+    for idx in range(len(utts) - 1, -1, -1):
+        t0, t1, f0, _ = utts[idx]
+        if total_dur - t1 >= 6.5 and 0.0 < f0 < 162.0:
+            last_ans_idx = idx
+            break
+
+    end_t = utts[last_ans_idx][1] if utts else total_dur
+    start_t = max(win, end_t - 50.0)
+
+    cands: list[tuple[float, float, float, float]] = []  # (s, e, d, score)
+    for idx in range(last_ans_idx):
+        _, _, f0_b, pa = utts[idx]
+        if pa is None or pa[0] < start_t or pa[2] < 0.40:
             continue
-        f0_before = _estimate_f0_hz(samples, sr, prev_end, s)
-        f0_after = _estimate_f0_hz(samples, sr, e, next_start)
-        if f0_before >= 165.0 and 0.0 < f0_after <= 150.0:
-            transitions.append((s, e, d))
-        prev_end = e
+        _, _, f0_a, _ = utts[idx + 1]
+        if f0_b <= 0.0 or f0_a <= 0.0 or f0_b < f0_a:
+            continue
+        score = (
+            (f0_b - f0_a)
+            + (20.0 if f0_b >= 165.0 else -25.0)
+            + (15.0 if f0_a <= 155.0 else 0.0)
+            + (10.0 if pa[2] >= 0.55 else 0.0)
+        )
+        cands.append((pa[0], pa[1], pa[2], score))
 
-    # Take the last `expected_count` Female->Male transitions (these are the exact Part 4 reflex pauses)
-    if len(transitions) >= expected_count:
-        selected = transitions[-expected_count:]
-    else:
-        selected = transitions
+    selected: list[tuple[float, float, float]] = []
+    n = len(cands)
+    if n >= expected_count:
+        neg_inf = -1e9
+        dp = [[neg_inf] * n for _ in range(expected_count + 1)]
+        parent = [[-1] * n for _ in range(expected_count + 1)]
+        for j in range(n):
+            dp[1][j] = cands[j][3]
+        for k in range(2, expected_count + 1):
+            for j in range(n):
+                for i in range(j):
+                    gap = cands[j][0] - cands[i][0]
+                    if 2.5 <= gap <= 7.8:
+                        val = dp[k - 1][i] + cands[j][3] - abs(gap - 4.6) * 2.0
+                        if val > dp[k][j]:
+                            dp[k][j] = val
+                            parent[k][j] = i
+        best_j = max(
+            range(n),
+            key=lambda j: dp[expected_count][j] + (60.0 if end_t - cands[j][1] <= 3.5 else -100.0),
+        )
+        if dp[expected_count][best_j] > neg_inf / 2:
+            cur = best_j
+            for k in range(expected_count, 0, -1):
+                selected.append((cands[cur][0], cands[cur][1], cands[cur][2]))
+                cur = parent[k][cur]
+            selected.reverse()
+
+    if not selected:
+        selected = [(s, e, d) for (s, e, d, _) in cands[-expected_count:]]
 
     insertions: list[tuple[int, int]] = []
     pause_report: list[dict[str, Any]] = []
@@ -458,7 +506,6 @@ def stretch_part4_pauses_wav(
         chunks.append(b"\x00" * (pad_frames * bytes_per_frame))
         cursor = frame_idx
     chunks.append(raw_frames[cursor * bytes_per_frame :])
-    # Add 0.4s clean trailing silence so players don't clip the last word
     tail_pad = int(0.4 * sr)
     chunks.append(b"\x00" * (tail_pad * bytes_per_frame))
 
@@ -471,7 +518,7 @@ def stretch_part4_pauses_wav(
     return {
         "before_duration_sec": round(total_dur, 2),
         "after_duration_sec": round(new_dur, 2),
-        "outro_start_sec": round(selected[-1][1] if selected else total_dur, 2),
+        "outro_start_sec": round(end_t, 2),
         "tail_last_0_5s_db": -60.0,
         "ending_clean": True,
         "pauses_found": len(selected),
