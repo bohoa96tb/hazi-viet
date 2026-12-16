@@ -70,3 +70,8 @@ Từ đơn giản đi thẳng vào nghĩa/cách dùng, ví dụ tự nhiên phù
   lượng trong phiên (kiểm thử → PR → merge → xác minh Pages + live), lưu
   checkpoint rồi dừng. Chủ dự án đã cho phép merge/phát hành các lô đạt
   kiểm tra trong phạm vi này.
+
+## Audio "Nghe rảnh tay" — cổng QA bắt buộc
+
+- Trước khi soạn transcript, sửa `scripts/gen_tts.py`, chạy Gemini TTS hoặc kiểm định/commit bất kỳ bài audio nào trong `audio/vocab/`, **BẮT BUỘC đọc và tuân thủ** `.agent/skills/hazi-audio-qa/SKILL.md` cùng `docs/AUDIO_PIPELINE_SOP.md`.
+- Không ghi đè MP3 vào `audio/vocab/` hay commit lên `main` nếu chưa PASS 100% `scripts/check_transcript.py` và chưa qua nghe hậu kiểm trực tiếp đủ 5 tiêu chí trong skill `hazi-audio-qa`.

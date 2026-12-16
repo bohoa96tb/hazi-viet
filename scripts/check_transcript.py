@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Automated pre-TTS transcript validator for Hazi-Viet 4-part summary audio.
 
-Checks:
+Hard checks (FAIL immediately on any violation):
   1. 100% new_words coverage in Part 1 AND at least once in Part 2–3.
   2. Strict cumulative vocabulary fence in Parts 2, 3, 4:
      Only cumulative_vocab[1..N] + recurring_characters + <=3 declared connectors
      from the "Mở rộng nhanh" block at the end of Part 1.
-  3. Audio technical rules:
-     - No Hanzi or Pinyin tone marks inside [VOICE_VI] segments.
+  3. Part 3 Lượt 1 vs Lượt 2 exact parity:
+     Chinese dialogue turns (speaker role + exact Chinese characters) must match 100%
+     line-by-line between Lượt 1 (slow) and Lượt 2 (natural).
+  4. Audio & wording technical rules:
+     - No Hanzi or Pinyin diacritics inside [VOICE_VI] segments.
+     - Forbidden strings blocked: "Hội thoại hai.", "mục từ mới", and filler phrases
+       ("là như sau", "nghĩa là", "ví dụ nhé", "nhắc lại nhé").
+     - No homophone pair (他 and 她, including 他们/她们) in the same single Chinese sentence.
      - Part 4 has >=8 reflex pairs (configurable), each with [pause: 3.0s].
-     - No forbidden filler phrases ("là như sau", "nghĩa là", "ví dụ nhé", "nhắc lại nhé").
 
 Usage:
-  python scripts/check_transcript.py audio/vocab/scripts/hanzii-l1-b01-summary.txt --lesson hanzii-l1-b01
+  python scripts/check_transcript.py audio/vocab/scripts_staging/hanzii-l1-b01-summary.txt --lesson hanzii-l1-b01
 """
 from __future__ import annotations
 
@@ -29,17 +34,23 @@ MAP_HSK2 = REPO / "data" / "vocab_map_hsk2.json"
 COURSE_JSON = REPO / "data" / "vocabulary" / "hanzii-course.json"
 
 CJK_RE = re.compile(r"[\u4e00-\u9fff]+")
+SENTENCE_SPLIT_RE = re.compile(r"[。！？!?；;]+")
 # Pinyin-only diacritics that never appear in Vietnamese orthography
 PINYIN_MARK_RE = re.compile(r"[āēīōūǖǘǚǜǎěǐǒǔüĀĒĪŌŪǕǗǙǛǍĚǏǑǓÜ]")
 TAG_SPLIT_RE = re.compile(r"(\[(?:VOICE_[A-Z_]+|SPEED:\s*[0-9.]+x|pause:\s*[0-9.]+s)\])")
 PAUSE_RE = re.compile(r"\[pause:\s*([0-9.]+)s\]")
 
-FORBIDDEN_FILLERS = (
+FORBIDDEN_VI_STRINGS = (
+    "hội thoại hai.",
+    "mục từ mới",
     "là như sau",
     "nghĩa là",
     "ví dụ nhé",
     "nhắc lại nhé",
 )
+
+# Also block bare "Hội thoại hai" (without "số hai") at the start/body of Vietnamese headings
+SHORT_DIALOGUE2_RE = re.compile(r"(?:^|\.\s*)hội thoại hai(?:\s*[.,:]|$)", re.IGNORECASE)
 
 MAX_CONNECTORS = 3
 
@@ -146,7 +157,6 @@ def find_oov_fragments(
     oov: list[str] = []
     i = 0
     while i < n:
-        # Try longest allowed token first
         matched_allowed = ""
         for j in range(min(n, i + max_len), i, -1):
             if cjk_span[i:j] in allowed_vocab:
@@ -155,7 +165,6 @@ def find_oov_fragments(
         if matched_allowed:
             i += len(matched_allowed)
             continue
-        # Otherwise check if it matches a known course word (e.g., future lesson)
         matched_course = ""
         for j in range(min(n, i + max_len), i, -1):
             if cjk_span[i:j] in course_index:
@@ -187,11 +196,14 @@ def validate_transcript(
 
     section = "intro"
     in_connectors = False
+    part3_pass = 0  # 1 for Lượt một, 2 for Lượt hai
 
     declared_connectors: list[str] = []
     part1_zh_spans: list[tuple[int, str]] = []
     part23_zh_spans: list[tuple[int, str]] = []
     part234_zh_spans: list[tuple[int, str, str]] = []  # (line_no, section, cjk_span)
+    part3_pass1_turns: list[tuple[int, str, str, str]] = []  # (line_no, voice, cjk_joined, raw_zh)
+    part3_pass2_turns: list[tuple[int, str, str, str]] = []
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -205,7 +217,6 @@ def validate_transcript(
             continue
 
         lower = line.lower()
-        # Detect section transitions on [VOICE_VI] lines
         if "[VOICE_VI]" in line:
             if "phần một" in lower:
                 section = "part1"
@@ -217,17 +228,22 @@ def validate_transcript(
                 in_connectors = False
             elif "phần ba" in lower:
                 section = "part3"
+                part3_pass = 1
                 in_connectors = False
+            elif section == "part3" and "lượt hai" in lower:
+                part3_pass = 2
             elif "phần bốn" in lower:
                 section = "part4"
+                part3_pass = 0
                 in_connectors = False
             elif "hết bản tổng hợp" in lower:
                 section = "outro"
+                part3_pass = 0
                 in_connectors = False
 
         segments = parse_line_segments(line)
 
-        # Rule 3a & 3c: Check [VOICE_VI] lines for Hanzi, Pinyin, forbidden fillers
+        # Rule 4a: Check [VOICE_VI] lines for Hanzi, Pinyin, forbidden strings/fillers
         for voice, text in segments:
             if voice == "VOICE_VI":
                 cjk_in_vi = CJK_RE.findall(text)
@@ -240,15 +256,27 @@ def validate_transcript(
                         f"[Audio/VI] Dòng {line_no}: Lời dẫn tiếng Việt chứa ký tự pinyin: {text!r}"
                     )
                 text_low = text.lower()
-                for filler in FORBIDDEN_FILLERS:
-                    if filler in text_low:
+                for forbidden in FORBIDDEN_VI_STRINGS:
+                    if forbidden in text_low:
                         errors.append(
-                            f"[Audio/Filler] Dòng {line_no}: Dùng từ đệm thừa {filler!r} trong lời dẫn tiếng Việt."
+                            f"[Audio/Forbidden] Dòng {line_no}: Chứa chuỗi cấm {forbidden!r} trong lời dẫn tiếng Việt."
+                        )
+                if SHORT_DIALOGUE2_RE.search(text) and "hội thoại hai." not in text_low:
+                    errors.append(
+                        f"[Audio/Forbidden] Dòng {line_no}: Câu dẫn quá ngắn 'Hội thoại hai' dễ bị TTS đọc thành tiếng Trung; hãy dùng 'Bây giờ là hội thoại số hai.'."
+                    )
+
+        # Collect Chinese segments + Rule 4b: Homophone check (他 & 她 in same single sentence)
+        zh_pairs = [(voice, text) for voice, text in segments if voice.startswith("VOICE_ZH")]
+        for voice, zh in zh_pairs:
+            if section in ("part2", "part3", "part4"):
+                for sent in SENTENCE_SPLIT_RE.split(zh):
+                    sent_clean = sent.strip()
+                    if "他" in sent_clean and "她" in sent_clean:
+                        errors.append(
+                            f"[Pedagogy/Homophone] Dòng {line_no} ({section}): Câu đơn chứa đồng thời cặp đồng âm 他 và 她: {sent_clean!r}"
                         )
 
-        # Collect Chinese spans by section
-        zh_texts = [text for voice, text in segments if voice.startswith("VOICE_ZH")]
-        for zh in zh_texts:
             spans = CJK_RE.findall(zh)
             if section == "part1":
                 if in_connectors:
@@ -258,7 +286,16 @@ def validate_transcript(
                 else:
                     for sp in spans:
                         part1_zh_spans.append((line_no, sp))
-            elif section in ("part2", "part3"):
+            elif section == "part2":
+                for sp in spans:
+                    part23_zh_spans.append((line_no, sp))
+                    part234_zh_spans.append((line_no, section, sp))
+            elif section == "part3":
+                cjk_joined = "".join(spans)
+                if part3_pass == 1:
+                    part3_pass1_turns.append((line_no, voice, cjk_joined, zh))
+                elif part3_pass == 2:
+                    part3_pass2_turns.append((line_no, voice, cjk_joined, zh))
                 for sp in spans:
                     part23_zh_spans.append((line_no, sp))
                     part234_zh_spans.append((line_no, section, sp))
@@ -266,10 +303,9 @@ def validate_transcript(
                 for sp in spans:
                     part234_zh_spans.append((line_no, section, sp))
 
-        # Rule 3b: Part 4 reflex lines
+        # Rule 4c: Part 4 reflex lines
         if section == "part4" and "[VOICE_VI]" in line and "[VOICE_ZH_" in line:
             part4_items += 1
-            # Verify [pause: 3.0s] appears between [VOICE_VI] and [VOICE_ZH_
             vi_idx = line.find("[VOICE_VI]")
             zh_idx = line.find("[VOICE_ZH_")
             between = line[vi_idx:zh_idx] if 0 <= vi_idx < zh_idx else ""
@@ -277,7 +313,34 @@ def validate_transcript(
             if not any(abs(p - 3.0) < 1e-6 for p in pauses):
                 part4_missing_pause.append(line_no)
 
-    # Check connector count
+    # Rule 3: Exact 100% parity between Part 3 Lượt 1 and Lượt 2
+    part3_parity_ok = True
+    if not part3_pass1_turns or not part3_pass2_turns:
+        part3_parity_ok = False
+        errors.append(
+            f"[Part3/Parity] Thiếu lượt hội thoại Phần 3 (Lượt 1: {len(part3_pass1_turns)} câu, Lượt 2: {len(part3_pass2_turns)} câu)."
+        )
+    elif len(part3_pass1_turns) != len(part3_pass2_turns):
+        part3_parity_ok = False
+        errors.append(
+            f"[Part3/Parity] Lệch số câu thoại giữa Lượt 1 ({len(part3_pass1_turns)} câu) và Lượt 2 ({len(part3_pass2_turns)} câu)."
+        )
+    else:
+        for idx, (t1, t2) in enumerate(zip(part3_pass1_turns, part3_pass2_turns), 1):
+            ln1, v1, cjk1, raw1 = t1
+            ln2, v2, cjk2, raw2 = t2
+            if v1 != v2:
+                part3_parity_ok = False
+                errors.append(
+                    f"[Part3/Parity] Câu #{idx}: Lệch vai đọc giữa Lượt 1 (Dòng {ln1}: {v1}) và Lượt 2 (Dòng {ln2}: {v2})."
+                )
+            if cjk1 != cjk2:
+                part3_parity_ok = False
+                errors.append(
+                    f"[Part3/Parity] Câu #{idx}: Lệch chữ Hán giữa Lượt 1 (Dòng {ln1}: {raw1!r}) và Lượt 2 (Dòng {ln2}: {raw2!r})."
+                )
+
+    # Connector count check
     if len(declared_connectors) > MAX_CONNECTORS:
         errors.append(
             f"[Fence/Connectors] Khai báo quá {MAX_CONNECTORS} từ nối ở mục Mở rộng nhanh: "
@@ -303,7 +366,6 @@ def validate_transcript(
         if cov is not None:
             part23_tokens.update(cov)
         else:
-            # Fallback greedy scan so coverage errors stay independent of fence errors
             idx = 0
             max_len = max((len(w) for w in allowed_vocab), default=1)
             while idx < len(sp):
@@ -351,7 +413,7 @@ def validate_transcript(
                 f"[Fence/{sec}] Dòng {line_no} ({sp}): Lọt từ vượt rào -> " + "; ".join(details)
             )
 
-    # Rule 3b validation results
+    # Rule 4c validation results
     if part4_items < min_part4:
         errors.append(
             f"[Audio/Part4] Chỉ có {part4_items} câu nghe phản xạ ở Phần 4 (yêu cầu >= {min_part4})."
@@ -371,6 +433,9 @@ def validate_transcript(
         "part23_covered": len(new_words) - len(missing_part23),
         "declared_connectors": declared_connectors,
         "recurring_characters": sorted(char_names),
+        "part3_turns_pass1": len(part3_pass1_turns),
+        "part3_turns_pass2": len(part3_pass2_turns),
+        "part3_parity_ok": part3_parity_ok,
         "part4_count": part4_items,
         "oov_count": len(oov_hits),
         "errors": errors,
@@ -407,6 +472,7 @@ def main() -> int:
         print(f"Phủ P.2–3  : {report['part23_covered']}/{report['new_words_total']} từ mới")
         print(f"Nhân vật   : {', '.join(report['recurring_characters'])}")
         print(f"Từ nối MR  : {', '.join(report['declared_connectors']) if report['declared_connectors'] else '(không)'}")
+        print(f"Khớp P.3   : Lượt 1={report['part3_turns_pass1']} câu / Lượt 2={report['part3_turns_pass2']} câu ({'100% KHỚP' if report['part3_parity_ok'] else 'LỆCH'})")
         print(f"Phần 4     : {report['part4_count']} câu phản xạ (có [pause: 3.0s])")
         print(f"Vượt rào   : {report['oov_count']} lỗi")
         if report["errors"]:

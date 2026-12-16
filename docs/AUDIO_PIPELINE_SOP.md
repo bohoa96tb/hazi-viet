@@ -1,5 +1,7 @@
 # SOP Sản xuất Audio "Nghe rảnh tay" (4 phần, 1-Request Multi-Speaker TTS)
 
+> **BẮT BUỘC:** Trước khi soạn transcript, sửa `scripts/gen_tts.py`, chạy TTS hoặc kiểm định audio, phải đọc và tuân thủ toàn bộ quy tắc cứng (quy trình 2 vai đối lập, blacklist ngữ pháp & TTS, Canary Gate 1 bài và 5 tiêu chí Audio QA) tại [`.agent/skills/hazi-audio-qa/SKILL.md`](../.agent/skills/hazi-audio-qa/SKILL.md).
+
 ## Step 0: Bản đồ từ vựng tích lũy (`vocab_map`)
 Sinh trực tiếp từ `data/vocabulary/hanzii-course.json` (không chép tay):
 ```bash
