@@ -52,31 +52,28 @@ SINGLE_STYLE = (
 )
 
 STYLE_S1_VI = (
-    "Female Northern Vietnamese narrator with a strict, authentic standard Hanoi Northern "
-    "Vietnamese accent throughout 100% of the recording; never drift into a Southern or Central "
-    "Vietnamese accent. Warm, clear, steady teaching voice. Read strictly verbatim word-for-word; "
-    "never add any extra words or filler phrases."
+    "Clear, warm female Northern Vietnamese narrator with standard Hanoi accent. "
+    "Read strictly verbatim."
 )
 
 STYLE_S1_ZH_NORMAL = (
-    "Clear, natural female standard Mandarin Chinese (Putonghua) speaker with accurate tones. "
-    "Read strictly verbatim word-for-word."
+    "Clear, natural female standard Mandarin Chinese speaker with accurate tones. "
+    "Read strictly verbatim."
 )
 
 STYLE_S1_ZH_SLOW = (
-    "Clear, natural female standard Mandarin Chinese (Putonghua) speaker with accurate tones. "
-    "Speak slowly and deliberately at 0.8x speed for beginner learners. Read strictly verbatim."
+    "Clear, natural female standard Mandarin Chinese speaker with accurate tones, "
+    "slow 0.8x pace for beginners. Read strictly verbatim."
 )
 
 STYLE_S2_ZH_NORMAL = (
-    "Clear, crisp male standard Mandarin Chinese (Putonghua) speaker with accurate, distinct "
-    "four tones and neutral tone. Read strictly verbatim word-for-word."
+    "Clear, crisp male standard Mandarin Chinese speaker with accurate four tones "
+    "and neutral tone. Read strictly verbatim."
 )
 
 STYLE_S2_ZH_SLOW = (
-    "Clear, crisp male standard Mandarin Chinese (Putonghua) speaker with accurate, distinct "
-    "four tones and neutral tone. Speak slowly and deliberately at 0.8x speed for beginner learners. "
-    "Read strictly verbatim."
+    "Clear, crisp male standard Mandarin Chinese speaker with accurate four tones, "
+    "slow 0.8x pace for beginners. Read strictly verbatim."
 )
 
 TAG_SPLIT_RE = re.compile(r"(\[(?:VOICE_[A-Z_]+|SPEED:\s*[0-9.]+x|pause:\s*[0-9.]+s)\])")
@@ -426,7 +423,7 @@ def stretch_part4_pauses_wav(
             break
 
     end_t = utts[last_ans_idx][1] if utts else total_dur
-    start_t = max(win, end_t - 50.0)
+    start_t = max(win, end_t - 44.0)
 
     cands: list[tuple[float, float, float, float]] = []  # (s, e, d, score)
     for idx in range(last_ans_idx):
@@ -436,10 +433,13 @@ def stretch_part4_pauses_wav(
         _, _, f0_a, _ = utts[idx + 1]
         if f0_b <= 0.0 or f0_a <= 0.0 or f0_b < f0_a:
             continue
+        # Reject female->female pauses inside the Part 4 Vietnamese intro
+        if f0_a > 160.0 and (f0_b - f0_a) < 25.0:
+            continue
         score = (
             (f0_b - f0_a)
-            + (20.0 if f0_b >= 165.0 else -25.0)
-            + (15.0 if f0_a <= 155.0 else 0.0)
+            + (25.0 if f0_b >= 165.0 else -30.0)
+            + (30.0 if f0_a <= 150.0 else -15.0)
             + (10.0 if pa[2] >= 0.55 else 0.0)
         )
         cands.append((pa[0], pa[1], pa[2], score))
