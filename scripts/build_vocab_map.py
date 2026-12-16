@@ -8,6 +8,7 @@ Outputs:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,27 @@ RECURRING_CHARACTERS: dict[int, list[dict[str, str]]] = {
         {"hanzi": "小美", "pinyin": "Xiǎoměi", "vi": "Tiểu Mỹ", "gender": "female"},
     ],
 }
+
+
+def normalize_pinyin(pinyin: str) -> str:
+    return re.sub(r"\s+", "", pinyin.strip().lower())
+
+
+def extract_all_pinyins(word: dict[str, Any]) -> list[str]:
+    readings: list[str] = []
+    seen: set[str] = set()
+    for item in word.get("intro") or []:
+        if not isinstance(item, dict):
+            continue
+        raw = str(item.get("pinyin") or "").strip()
+        # Split composite slash readings if any, e.g. "zhòng / chóng"
+        for part in re.split(r"[/、,]+", raw):
+            p = part.strip()
+            norm = normalize_pinyin(p)
+            if norm and norm not in seen:
+                seen.add(norm)
+                readings.append(p)
+    return readings
 
 
 def extract_word_entry(word: dict[str, Any]) -> dict[str, str]:
@@ -114,7 +136,8 @@ def build_level_map(
     course: dict[str, Any],
     words_by_id: dict[str, dict[str, Any]],
     base_cumulative: list[str] | None = None,
-) -> tuple[dict[str, Any], list[str]]:
+    base_prior_by_pinyin: dict[str, list[dict[str, Any]]] | None = None,
+) -> tuple[dict[str, Any], list[str], dict[str, list[dict[str, Any]]]]:
     raw_lessons = sorted(
         [l for l in course["lessons"] if int(l.get("level", 0)) == level],
         key=lambda l: int(l["number"]),
@@ -122,6 +145,9 @@ def build_level_map(
 
     cumulative: list[str] = list(base_cumulative or [])
     cumulative_set: set[str] = set(cumulative)
+    prior_by_pinyin: dict[str, list[dict[str, Any]]] = {
+        k: list(v) for k, v in (base_prior_by_pinyin or {}).items()
+    }
     lessons_out: list[dict[str, Any]] = []
     lessons_by_num: dict[int, dict[str, Any]] = {}
     total_new_words = 0
@@ -133,16 +159,61 @@ def build_level_map(
         word_ids = list(raw.get("wordIds") or [])
 
         new_words: list[dict[str, str]] = []
+        homophone_links: list[dict[str, Any]] = []
+        pending_pinyin_records: list[tuple[str, dict[str, Any]]] = []
+
         for wid in word_ids:
             if wid not in words_by_id:
                 raise KeyError(f"Missing wordId {wid!r} in lesson {lesson_id}")
-            entry = extract_word_entry(words_by_id[wid])
+            raw_word = words_by_id[wid]
+            entry = extract_word_entry(raw_word)
             if not entry["hanzi"]:
                 raise ValueError(f"Empty hanzi for wordId {wid!r} in lesson {lesson_id}")
             new_words.append(entry)
             if entry["hanzi"] not in cumulative_set:
                 cumulative_set.add(entry["hanzi"])
                 cumulative.append(entry["hanzi"])
+
+            readings = extract_all_pinyins(raw_word)
+            matched_prior: list[dict[str, Any]] = []
+            seen_match_keys: set[tuple[str, str]] = set()
+            for reading in readings:
+                norm_py = normalize_pinyin(reading)
+                for cand in prior_by_pinyin.get(norm_py, []):
+                    if cand["hanzi"] == entry["hanzi"]:
+                        continue
+                    mkey = (cand["hanzi"], cand["pinyin"])
+                    if mkey not in seen_match_keys:
+                        seen_match_keys.add(mkey)
+                        matched_prior.append(cand)
+                pending_pinyin_records.append(
+                    (
+                        norm_py,
+                        {
+                            "hanzi": entry["hanzi"],
+                            "pinyin": reading,
+                            "meaning": entry["meaning"],
+                            "from_lesson": lesson_id,
+                            "hsk_level": level,
+                            "lesson_number": lesson_num,
+                        },
+                    )
+                )
+            if matched_prior:
+                homophone_links.append(
+                    {
+                        "hanzi": entry["hanzi"],
+                        "pinyin": entry["pinyin"],
+                        "meaning": entry["meaning"],
+                        "matches": matched_prior,
+                    }
+                )
+
+        # Register current lesson's words into prior_by_pinyin for subsequent lessons
+        for norm_py, rec in pending_pinyin_records:
+            bucket = prior_by_pinyin.setdefault(norm_py, [])
+            if not any(x["hanzi"] == rec["hanzi"] and x["pinyin"] == rec["pinyin"] for x in bucket):
+                bucket.append(rec)
 
         total_new_words += len(new_words)
         lesson_obj: dict[str, Any] = {
@@ -154,6 +225,7 @@ def build_level_map(
             "cumulative_vocab_count": len(cumulative),
             "cumulative_vocab": list(cumulative),
             "spiral_review_targets": [],
+            "homophone_links": homophone_links,
             "recurring_characters": RECURRING_CHARACTERS[level],
         }
         lessons_by_num[lesson_num] = lesson_obj
@@ -170,27 +242,37 @@ def build_level_map(
         "recurring_characters": RECURRING_CHARACTERS[level],
         "lessons": lessons_out,
     }
-    return payload, cumulative
+    return payload, cumulative, prior_by_pinyin
 
 
 def main() -> int:
     course = json.loads(COURSE_JSON.read_text(encoding="utf-8"))
     words_by_id = {w["id"]: w for w in course["words"]}
 
-    hsk1_map, hsk1_cum = build_level_map(1, course, words_by_id, base_cumulative=[])
+    hsk1_map, hsk1_cum, hsk1_py = build_level_map(1, course, words_by_id, base_cumulative=[])
     OUT_HSK1.write_text(json.dumps(hsk1_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    hsk2_map, _ = build_level_map(2, course, words_by_id, base_cumulative=hsk1_cum)
+    hsk2_map, _, _ = build_level_map(
+        2,
+        course,
+        words_by_id,
+        base_cumulative=hsk1_cum,
+        base_prior_by_pinyin=hsk1_py,
+    )
     OUT_HSK2.write_text(json.dumps(hsk2_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    hsk1_links = sum(len(l["homophone_links"]) for l in hsk1_map["lessons"])
+    hsk2_links = sum(len(l["homophone_links"]) for l in hsk2_map["lessons"])
     print(
         f"Generated {OUT_HSK1.relative_to(REPO)}: "
-        f"{hsk1_map['total_lessons']} lessons, {hsk1_map['total_level_words']} words"
+        f"{hsk1_map['total_lessons']} lessons, {hsk1_map['total_level_words']} words, "
+        f"{hsk1_links} homophone_links"
     )
     print(
         f"Generated {OUT_HSK2.relative_to(REPO)}: "
         f"{hsk2_map['total_lessons']} lessons, {hsk2_map['total_level_words']} words "
-        f"(cumulative includes {hsk2_map['base_vocab_count']} HSK 1 base words)"
+        f"(cumulative includes {hsk2_map['base_vocab_count']} HSK 1 base words), "
+        f"{hsk2_links} homophone_links"
     )
     return 0
 

@@ -5,7 +5,7 @@ description: Mandatory quality-control skill for Hazi-Viet 4-part "Nghe rảnh t
 
 # Hazi-Viet Audio QA — Quy tắc cứng sản xuất & kiểm định Audio "Nghe rảnh tay"
 
-Mọi thao tác soạn transcript, chỉnh sửa `scripts/gen_tts.py`, chạy Gemini Multi-Speaker TTS hoặc kiểm định file MP3 trong `audio/vocab/` **BẮT BUỘC** tuân thủ đầy đủ 4 cổng dưới đây. Không bỏ qua bất kỳ cổng nào để tăng tốc.
+Mọi thao tác soạn transcript, chỉnh sửa `scripts/gen_tts.py`, chạy Gemini Multi-Speaker TTS hoặc kiểm định file MP3 trong `audio/vocab/` **BẮT BUỘC** tuân thủ đầy đủ 5 cổng dưới đây. Không bỏ qua bất kỳ cổng nào để tăng tốc.
 
 ---
 
@@ -85,3 +85,17 @@ Trước khi chạy `scripts/check_transcript.py`, bắt buộc phản biện to
 4. **Quy tắc Quota & 429**:
    - Mỗi bài đúng **1 API request duy nhất**, nghỉ 15–20 giây giữa các bài.
    - Nếu gặp **HTTP 429 / `RESOURCE_EXHAUSTED`**: **DỪNG NGAY lập tức, tuyệt đối không retry**.
+
+---
+
+## 5. Ngân sách chú thích liên kết (áp dụng từ HSK 2 trở đi)
+
+> **Phạm vi áp dụng:** Áp dụng bắt buộc từ **HSK 2 trở đi**; **giữ nguyên 21 file HSK 1 đã PASS** trong `audio/vocab/scripts_staging/` (không viết lại HSK 1 chỉ để thêm chú thích liên kết).
+
+1. **Ngân sách cứng:** Tối đa **3–4 câu chú thích phân biệt** cho cả 1 bài MP3 (mỗi câu **dưới 20 từ**, thuần tiếng Việt, tuyệt đối không lẫn chữ Hán hay pinyin trong dòng `[VOICE_VI]`), chọn lọc theo đúng **thứ tự ưu tiên**:
+   - **Ưu tiên 1 — Đồng âm / gần âm dễ nhầm với bài trước** (ví dụ `做`/`坐`, `在`/`再`, `买`/`卖`; tra trực tiếp trường `homophone_links` trong `data/vocab_map_hsk2.json`): nhắc thẳng nghĩa tiếng Việt của từ cũ và **1 dấu hiệu ngữ cảnh** để phân biệt.
+   - **Ưu tiên 2 — Đa âm tự / biến điệu dễ đọc sai** (ví dụ `重`, `教`, `爱好`).
+   - **Ưu tiên 3 — Cặp trái nghĩa hoặc gần nghĩa dễ nhầm cách dùng với bài cũ** (ví dụ `快`/`慢`, `做`/`干`, `会`/`能`).
+2. **CẤM đưa vào MP3:**
+   - **Không** đọc số bài/số từ kiểu `"giống từ ở Bài 4, số 17"` trong audio.
+   - **Không** mô tả chi tiết nét Hán tự gần giống trong MP3 (phần trực quan bộ thủ/nét chữ và thẻ định vị `HSK X · Bài Y · Từ số Z` dành riêng cho giao diện web `vocabulary.html`) để giữ thời lượng an toàn `~4:30–5:30` trong đúng 1 request TTS.

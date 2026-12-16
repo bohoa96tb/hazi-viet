@@ -1,5 +1,5 @@
 import {auditLesson,sections as standardSections,lessonAudio,checkAudio,tierSplit} from './lesson-standard.js?v=v2-321-de';
-import {renderStandardLesson} from './lesson-standard-view.js?v=v2-321-py1';
+import {renderStandardLesson} from './lesson-standard-view.js?v=v2-322-shape1';
 import {createPinyin} from './pinyin.js?v=1.0.0';
 import {createWordLookup} from './word-lookup.js?v=1.0.0';
 import {statusLabels,studySteps,moveStep,coursePages,validateCourse,meaningQuiz} from './vocabulary-course.js?v=v2-batch-007';
@@ -24,6 +24,106 @@ function saveDisplay(){try{storage.setItem('hanzi-viet-display-v5',JSON.stringif
 function lessonWords(){const list=filtered(),pages=coursePages(dataset,list);lessonPage=Math.min(Math.max(0,lessonPage),Math.max(0,pages.length-1));return pages[lessonPage]?.words||[]}
 function courseOrdinal(word){return words.findIndex(w=>w.id===word.id)+1}
 function lessonLabel(lesson){const title=lesson.title&&!/^HSK\s+\d+\s+·\s+Bài\s+\d+$/u.test(lesson.title)?` · ${lesson.title}`:'';return `HSK ${lesson.level} · Bài ${lesson.number}${title}`}
+let courseIndex={locById:new Map(),locsByHanzi:new Map(),locsByChar:new Map(),reverseShapes:new Map()},compareStack=[];
+function formatLocBadge(loc){return `HSK ${loc.level} · Bài ${loc.lessonNumber} · Từ\u00a0số\u00a0${loc.pos}`}
+function splitPair(pair){return String(pair||'').split(/\s*[/／]\s*/).map(s=>s.trim()).filter(Boolean)}
+function buildCourseIndex(data){
+ const byId=new Map(data.words.map(w=>[w.id,w]));
+ const locById=new Map(),locsByHanzi=new Map(),locsByChar=new Map(),reverseShapes=new Map();
+ for(const les of data.lessons||[]){
+  (les.wordIds||[]).forEach((wid,idx)=>{
+   const w=byId.get(wid);if(!w)return;
+   const loc={level:les.level,lessonNumber:les.number,pos:idx+1,lessonId:les.id,word:w};
+   locById.set(wid,loc);
+   if(!locsByHanzi.has(w.hanzi))locsByHanzi.set(w.hanzi,[]);
+   locsByHanzi.get(w.hanzi).push(loc);
+   for(const ch of new Set([...w.hanzi])){
+    if(!/\p{Script=Han}/u.test(ch))continue;
+    if(!locsByChar.has(ch))locsByChar.set(ch,[]);
+    locsByChar.get(ch).push(loc);
+   }
+  });
+ }
+ const sortLoc=(a,b)=>a.level-b.level||a.lessonNumber-b.lessonNumber||a.pos-b.pos;
+ for(const list of locsByHanzi.values())list.sort(sortLoc);
+ for(const list of locsByChar.values())list.sort(sortLoc);
+ for(const w of data.words||[]){
+  if(!w.shape?.pair)continue;
+  const parts=splitPair(w.shape.pair);if(parts.length<2)continue;
+  const [a,b]=parts;
+  for(const loc of locsByHanzi.get(b)||[]){
+   const tw=loc.word;if(tw.id===w.id)continue;
+   const ownParts=tw.shape?.pair?splitPair(tw.shape.pair):[];
+   if(ownParts.includes(a)||ownParts.includes(w.hanzi))continue;
+   if(!reverseShapes.has(tw.id))reverseShapes.set(tw.id,[]);
+   const arr=reverseShapes.get(tw.id);
+   const revPair=`${b} / ${a}`;
+   if(!arr.some(x=>x.pair===revPair))arr.push({pair:revPair,difference:w.shape.difference,examples:w.shape.examples||[],reverseFrom:w});
+  }
+ }
+ return {locById,locsByHanzi,locsByChar,reverseShapes};
+}
+function lookupCourseMatches(term,excludeId,excludeHanzi=''){
+ const exact=(courseIndex.locsByHanzi.get(term)||[]).filter(loc=>loc.word.id!==excludeId);
+ if(exact.length)return {kind:'exact',matches:exact};
+ if([...term].length===1&&/\p{Script=Han}/u.test(term)){
+  const inWord=(courseIndex.locsByChar.get(term)||[]).filter(loc=>loc.word.id!==excludeId&&loc.word.hanzi!==excludeHanzi);
+  if(inWord.length)return {kind:'in-word',matches:[inWord[0]]};
+ }
+ return {kind:'outside',matches:[]};
+}
+function shortGloss(text,max=46){const s=String(text||'').trim();return s.length>max?s.slice(0,max-1).trimEnd()+'…':s}
+function renderShapeCardSide(term,w,isCurrentSide){
+ const myLoc=courseIndex.locById.get(w.id);
+ const isSelfWord=isCurrentSide&&term===w.hanzi;
+ const lookup=isSelfWord?{kind:'self',matches:myLoc?[myLoc]:[]}:lookupCourseMatches(term,w.id,w.hanzi);
+ const matchedWord=isSelfWord?w:(lookup.kind==='exact'?lookup.matches[0].word:null);
+ const py=matchedWord?((matchedWord.intro||[]).map(x=>x.pinyin).filter(Boolean).slice(0,2).join(' / ')||pinyinOf(term)):pinyinOf(term);
+ const meaningRaw=matchedWord?matchedWord.meaning:(wordLookup?.lookup(term)?.meaning||'');
+ let badges='';
+ if(isSelfWord&&myLoc){
+  badges=`<span class="shape-loc-current">Đang học · ${esc(formatLocBadge(myLoc))}</span>`;
+ }else{
+  const prefix=isCurrentSide?`<span class="shape-loc-current">Trong ${esc(w.hanzi)}</span>`:'';
+  if(lookup.kind==='exact'){
+   badges=prefix+lookup.matches.slice(0,2).map(m=>`<button type="button" class="shape-loc-btn" data-compare-open="${esc(m.word.id)}" aria-label="Mở từ ${esc(m.word.hanzi)} (${esc(formatLocBadge(m))})">${esc(formatLocBadge(m))} <span aria-hidden="true">↗</span></button>`).join('');
+  }else if(lookup.kind==='in-word'){
+   const m=lookup.matches[0];
+   badges=prefix+`<button type="button" class="shape-loc-btn is-inword" data-compare-open="${esc(m.word.id)}" aria-label="Mở từ ${esc(m.word.hanzi)} (${esc(formatLocBadge(m))})">Trong ${esc(m.word.hanzi)} · ${esc(formatLocBadge(m))} <span aria-hidden="true">↗</span></button>`;
+  }else{
+   badges=prefix+`<span class="shape-loc-muted">Ngoài giáo trình HSK 1–3</span>`;
+  }
+ }
+ return `<div class="shape-card ${isCurrentSide?'is-current':'is-peer'}"><div class="shape-card-top"><span class="shape-glyph" lang="zh-CN">${hanzi(term,[])}</span><button type="button" class="mini-say shape-say" data-say="${esc(term)}" aria-label="Nghe phát âm ${esc(term)}" title="Nghe phát âm">🔊</button></div>${py?`<span class="shape-py" lang="zh-Latn">${esc(py)}</span>`:''}${meaningRaw?`<span class="shape-meaning" title="${esc(meaningRaw)}">${esc(shortGloss(meaningRaw))}</span>`:''}<div class="shape-badges">${badges}</div></div>`;
+}
+function renderShapeCompare(w){
+ const items=[];
+ if(w.shape?.pair)items.push(w.shape);
+ for(const rev of courseIndex.reverseShapes.get(w.id)||[])items.push(rev);
+ if(!items.length)return '';
+ return items.map(item=>{
+  const parts=splitPair(item.pair);
+  const grid=parts.length>=2?`<div class="shape-pair-grid">${renderShapeCardSide(parts[0],w,true)}${renderShapeCardSide(parts[1],w,false)}</div>`:`<h3>${hanzi(item.pair,[])}</h3>`;
+  const examples=(item.examples||[]).map(x=>`<p class="contrast-line">${richWords(x)}</p>`).join('');
+  return `<section class="comparison shape-compare" aria-label="Hán tự gần giống ${esc(item.pair)}"><div class="shape-head"><span class="tag">HÁN TỰ GẦN GIỐNG</span><span class="shape-pair-pill" lang="zh-CN">${esc(item.pair)}</span></div>${grid}<p class="shape-diff">${richWords(item.difference)}</p>${examples}<p class="shape-hint muted">Bấm thẻ <b>HSK · Bài · Từ số</b> để mở so sánh nhanh; bấm vào chữ Hán để xem phân tích nét và bộ thủ.</p></section>`;
+ }).join('');
+}
+function renderNearCompare(w){
+ if(!w.near?.pair)return '';
+ const parts=splitPair(w.near.pair);
+ const peerTerms=parts.filter(p=>p!==w.hanzi);
+ const peerBadges=peerTerms.flatMap(term=>{
+  const lk=lookupCourseMatches(term,w.id,w.hanzi);
+  if(lk.kind==='exact')return lk.matches.slice(0,2).map(m=>`<button type="button" class="shape-loc-btn" data-compare-open="${esc(m.word.id)}"><b lang="zh-CN">${esc(m.word.hanzi)}</b> · ${esc(formatLocBadge(m))} <span aria-hidden="true">↗</span></button>`);
+  return [];
+ }).join('');
+ return `<details class="comparison near-compare"><summary>Gần nghĩa · ${esc(w.near.pair)}</summary>${peerBadges?`<div class="near-badges">${peerBadges}</div>`:''}<p>${richWords(w.near.difference)}</p>${(w.near.examples||[]).map(x=>`<p class="contrast-line">${richWords(x)}</p>`).join('')}</details>`;
+}
+function compareBackBar(){
+ if(!compareStack.length)return '';
+ const prev=compareStack[compareStack.length-1];
+ return `<div class="compare-back-bar"><button type="button" class="soft compare-back-btn" data-compare-back="1">← Quay lại ${esc(prev.hanzi)}</button><span class="muted">Đang xem so sánh nhanh</span></div>`;
+}
 let wakeLock=null,wakePending=false;
 async function releaseWake(){const lock=wakeLock;wakeLock=null;if(lock)try{await lock.release()}catch{}}
 async function keepAwake(){if(wakePending||wakeLock||!audioOptions.awake||player.state.status!=='playing'||document.visibilityState!=='visible')return;if(!navigator.wakeLock){if($('#wakeStatus'))$('#wakeStatus').textContent='Thiết bị chưa hỗ trợ giữ màn hình sáng.';return}wakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(player.state.status==='playing'&&audioOptions.awake){wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null;updatePlayerUI(player.state)})}else await lock.release()}catch{if($('#wakeStatus'))$('#wakeStatus').textContent='Chưa giữ được màn hình sáng. Hãy kiểm tra chế độ tiết kiệm pin.'}finally{wakePending=false}}
@@ -139,7 +239,7 @@ function lpNormalizePractice(data){
   }
   return data;
 }
-async function ensurePractice(key){if(practiceCache[key]){if(listeningPilot!==practiceCache[key])lpSetCurrent(practiceCache[key]);return practiceCache[key]}const e=lpManifestEntry(key);if(!e)return null;ensurePractice.pending=ensurePractice.pending||{};if(ensurePractice.pending[key])return null;ensurePractice.pending[key]=true;try{const r=await fetch('./'+e.file+'?v='+e.version);if(r.ok){const j=lpNormalizePractice(await r.json());if(j&&Array.isArray(j.lesson?.wordIds)&&Array.isArray(j.recordings?.[0]?.lines)&&j.lesson.firstWordId===key){practiceCache[key]=j;lpSetCurrent(j);route()}}}catch(err){console.error(err)}delete ensurePractice.pending[key];return practiceCache[key]||null}
+async function ensurePractice(key){if(practiceCache[key]){if(listeningPilot!==practiceCache[key])lpSetCurrent(practiceCache[key]);return practiceCache[key]}const e=lpManifestEntry(key);if(!e)return null;ensurePractice.pending=ensurePractice.pending||{};if(ensurePractice.pending[key])return null;ensurePractice.pending[key]=true;try{const r=await fetch('./'+e.file+'?v='+e.version);if(r.ok){const j=lpNormalizePractice(await r.json());if(j&&Array.isArray(j.lesson?.wordIds)&&Array.isArray(j.recordings?.[0]?.lines)&&j.lesson.firstWordId===key){practiceCache[key]=j;lpSetCurrent(j);if(!dialog.open)route()}}}catch(err){console.error(err)}delete ensurePractice.pending[key];return practiceCache[key]||null}
 function lpIsPilotIds(ids){if(!ids||!ids.length)return false;if(!lpManifestEntry(ids[0]))return false;if(listeningPilot&&practiceKey===ids[0]){const L=listeningPilot.lesson;return ids.length===L.wordIds.length&&ids.every((id,i)=>id===L.wordIds[i])}ensurePractice(ids[0]);return false}
 function lpStoreRoot(){try{const s=JSON.parse(storage.getItem('hanzi-viet-listen-v2')||'null');if(s&&s.store===2&&s.lessons)return s;if(s&&s.lessonId){const e=(practiceManifest?.lessons||[]).find(x=>x.anchorWordId===s.lessonId);const root={store:2,lessons:{}};root.lessons[e?e.key:s.lessonId]=s;return root}}catch{}return {store:2,lessons:{}}}
 let lpRoot=null;
@@ -272,6 +372,7 @@ function route(){stop();practiceSerial++;if(conversationController){conversation
 function resetPractice(){lessonView='usages';usageIndex=0;standardExampleIndex=0;trapIndex=0;chosen=null;revealed=false;heard=false;listenShown=false;quizMode='choice';exampleIndex=0;moreIndex=0}
 function openWord(id,options={}){
  const word=words.find(w=>w.id===id);if(!word){notify('Chưa có mục từ này trong khóa học.');return}
+ if(!options.keepCompare)compareStack=[];
  returnFocus=document.activeElement;selected=word;stage=Number.isInteger(options.stage)&&options.stage>=0&&options.stage<5?options.stage:0;isReview=!!options.review;
  session=options.queue||lessonWords().map(w=>w.id);if(!session.includes(id))session=[id];pos=session.indexOf(id);resetPractice();if(!studySteps(word).includes(stage))stage=0;
  document.body.classList.add('word-open');if(!dialog.open)dialog.showModal();drawWord();
@@ -283,7 +384,7 @@ function stripLessonTechnicalMarkup(root){
 }
 function drawWord(){
  stop();progress.remember(selected.id,stage);const c=progress.card(selected.id),steps=studySteps(selected),next=moveStep(selected,stage,1),lesson=dataset.lessons.find(l=>l.wordIds.includes(selected.id)),ordinal=courseOrdinal(selected);
- content.innerHTML=`<div class="lesson-top"><span>${lesson?esc(lessonLabel(lesson)):'TỪ VỰNG'} · Từ ${ordinal} · ${pos+1}/${session.length}${isReview?' · ÔN TẬP':''}</span><button data-action="close" class="round" aria-label="Đóng bài học">✕</button></div><div class="word-identity"><div><span class="eyebrow">${isReview?'TỰ NHỚ TRƯỚC KHI XEM':statusLabels[selected.status].toUpperCase()}</span><h2 lang="zh-CN">${stage===3&&quizMode==='listen'&&!listenShown?'•••':hanzi(selected.hanzi)}</h2></div><div class="identity-actions"><button class="soft pinyin-toggle-btn" data-action="togglePinyin" aria-pressed="${pinyinShown}">${pinyinShown?'Ẩn Pinyin':'Hiện Pinyin'}</button><button class="round" data-action="favorite" aria-label="${c.favorite?'Bỏ yêu thích':'Yêu thích'}" aria-pressed="${c.favorite}">${c.favorite?'★':'☆'}</button></div></div><div class="lesson-tabs" role="tablist" aria-label="Các bước học từ">${steps.map(i=>`<button id="vstep-${i}" role="tab" aria-selected="${stage===i}" aria-controls="lessonBody" tabindex="${stage===i?0:-1}" data-step="${i}"><small>0${steps.indexOf(i)+1}</small>${stages[i]}</button>`).join('')}</div><section id="lessonBody" class="lesson-body" role="tabpanel" aria-labelledby="vstep-${stage}">${coverageNotice(selected)}${renderStage()}</section><div class="lesson-footer"><div class="step-caption"><span>${stage===3&&quizMode==='listen'&&!listenShown?'Luyện nghe':esc(selected.hanzi)} · Bước ${steps.indexOf(stage)+1}/${steps.length}</span><span>${c.learned?'✓ Đã học':'Chưa đánh dấu'}</span></div><div class="step-buttons"><button class="soft" data-action="back" ${stage===0&&pos===0?'disabled':''} aria-label="Bước trước">←</button><button class="primary" data-action="next">${stage===4?'Từ tiếp theo':'Tiếp: '+stages[next]} →</button><button class="soft" data-action="skip" ${pos===session.length-1?'disabled':''} aria-label="Bỏ qua sang từ tiếp">⇥</button></div></div>`;
+ content.innerHTML=`<div class="lesson-top"><span>${lesson?esc(lessonLabel(lesson)):'TỪ VỰNG'} · Từ ${ordinal} · ${pos+1}/${session.length}${isReview?' · ÔN TẬP':''}</span><button data-action="close" class="round" aria-label="Đóng bài học">✕</button></div><div class="word-identity"><div><span class="eyebrow">${isReview?'TỰ NHỚ TRƯỚC KHI XEM':statusLabels[selected.status].toUpperCase()}</span><h2 lang="zh-CN">${stage===3&&quizMode==='listen'&&!listenShown?'•••':hanzi(selected.hanzi)}</h2></div><div class="identity-actions"><button class="soft pinyin-toggle-btn" data-action="togglePinyin" aria-pressed="${pinyinShown}">${pinyinShown?'Ẩn Pinyin':'Hiện Pinyin'}</button><button class="round" data-action="favorite" aria-label="${c.favorite?'Bỏ yêu thích':'Yêu thích'}" aria-pressed="${c.favorite}">${c.favorite?'★':'☆'}</button></div></div><div class="lesson-tabs" role="tablist" aria-label="Các bước học từ">${steps.map(i=>`<button id="vstep-${i}" role="tab" aria-selected="${stage===i}" aria-controls="lessonBody" tabindex="${stage===i?0:-1}" data-step="${i}"><small>0${steps.indexOf(i)+1}</small>${stages[i]}</button>`).join('')}</div><section id="lessonBody" class="lesson-body" role="tabpanel" aria-labelledby="vstep-${stage}">${compareBackBar()}${coverageNotice(selected)}${renderStage()}</section><div class="lesson-footer"><div class="step-caption"><span>${stage===3&&quizMode==='listen'&&!listenShown?'Luyện nghe':esc(selected.hanzi)} · Bước ${steps.indexOf(stage)+1}/${steps.length}</span><span>${c.learned?'✓ Đã học':'Chưa đánh dấu'}</span></div><div class="step-buttons"><button class="soft" data-action="back" ${stage===0&&pos===0?'disabled':''} aria-label="Bước trước">←</button><button class="primary" data-action="next">${stage===4?'Từ tiếp theo':'Tiếp: '+stages[next]} →</button><button class="soft" data-action="skip" ${pos===session.length-1?'disabled':''} aria-label="Bỏ qua sang từ tiếp">⇥</button></div></div>`;
  stripLessonTechnicalMarkup(content);
  const scroll=content.querySelector('.lesson-body');if(scroll)scroll.addEventListener('scroll',()=>content.classList.toggle('lesson-scrolled',scroll.scrollTop>24),{passive:true});
  content.querySelector('[data-action="close"]').focus();
@@ -291,26 +392,28 @@ function drawWord(){
 function renderFoundation(w){
  const source=dataset.sources.find(s=>s.id===w.sourceId),example=w.examples[0],quiz=meaningQuiz(w,words);
  const note=w.status==='example'?'Thẻ có nghĩa và một câu ví dụ. Chưa có bài giảng đầy đủ về cấu trúc, đối chiếu và bẫy.':'Thẻ tra cứu nghĩa. Chưa có câu ví dụ hoặc bài giảng cách dùng; không coi việc nhớ nghĩa là đã dùng thành thạo.';
- if(stage===0)return `<p class="course-word-source">HSK ${w.level} · Mục ${w.sourceIndex} · ${statusLabels[w.status]}</p><section class="intro-word"><h3>Giới thiệu từ mới</h3>${w.intro.map((x,i)=>`${i===1?'<details><summary>Cách đọc khác · trong phần giới thiệu</summary>':''}<p class="intro-reading">${hanzi(w.hanzi)} — <span class="pinyin">${esc(x.pinyin)}</span> — ${richWords(x.meaning)}</p>${x.sourcePinyin?`<details class="source-reading"><summary>Cách ghi ở nguồn Hanzii</summary><p class="intro-reading">${esc(x.sourcePinyin)}</p><p class="muted">Bài dùng cách đọc đã đối chiếu với đề cương. Khác biệt có thể liên quan thanh nhẹ, biến điệu hoặc cách ghi.</p></details>`:''}${i>0&&i===w.intro.length-1?'</details>':''}`).join('')}<button class="soft" data-say="${esc(w.audioText||w.hanzi)}">◖ Nghe ${w.audioText?'cụm gợi cách đọc':'từ'}</button></section>${example?`<h3>Trong một tình huống</h3>${sentence(example)}`:''}<details><summary>Phạm vi nội dung và nguồn</summary><p>${note}</p><p>Nghĩa Việt: ${w.meaningOrigin==='cvdict'?'CVDICT · CC BY-SA 4.0, thẻ tham khảo chưa rà soát từng nghĩa':'app biên soạn'}. Câu ví dụ, nếu có, do app biên soạn. Câu có thể dùng từ hoặc ngữ pháp ngoài bài; bản này chưa chú giải từng phần vượt cấp.</p><a href="${esc(w.membershipUrl)}" target="_blank" rel="noopener">Bộ từ Hanzii · thứ tự nguồn ${w.sourceIndex} ↗</a></details>`;
+ if(stage===0)return `<p class="course-word-source">HSK ${w.level} · Mục ${w.sourceIndex} · ${statusLabels[w.status]}</p><section class="intro-word"><h3>Giới thiệu từ mới</h3>${w.intro.map((x,i)=>`${i===1?'<details><summary>Cách đọc khác · trong phần giới thiệu</summary>':''}<p class="intro-reading">${hanzi(w.hanzi)} — <span class="pinyin">${esc(x.pinyin)}</span> — ${richWords(x.meaning)}</p>${x.sourcePinyin?`<details class="source-reading"><summary>Cách ghi ở nguồn Hanzii</summary><p class="intro-reading">${esc(x.sourcePinyin)}</p><p class="muted">Bài dùng cách đọc đã đối chiếu với đề cương. Khác biệt có thể liên quan thanh nhẹ, biến điệu hoặc cách ghi.</p></details>`:''}${i>0&&i===w.intro.length-1?'</details>':''}`).join('')}<button class="soft" data-say="${esc(w.audioText||w.hanzi)}">◖ Nghe ${w.audioText?'cụm gợi cách đọc':'từ'}</button></section>${example?`<h3>Trong một tình huống</h3>${sentence(example)}`:''}${renderShapeCompare(w)}<details><summary>Phạm vi nội dung và nguồn</summary><p>${note}</p><p>Nghĩa Việt: ${w.meaningOrigin==='cvdict'?'CVDICT · CC BY-SA 4.0, thẻ tham khảo chưa rà soát từng nghĩa':'app biên soạn'}. Câu ví dụ, nếu có, do app biên soạn. Câu có thể dùng từ hoặc ngữ pháp ngoài bài; bản này chưa chú giải từng phần vượt cấp.</p><a href="${esc(w.membershipUrl)}" target="_blank" rel="noopener">Bộ từ Hanzii · thứ tự nguồn ${w.sourceIndex} ↗</a></details>`;
  if(stage===3)return `<h3>Tự nhớ nghĩa</h3><div class="practice-tabs"><button class="${quizMode==='choice'?'active':''}" data-mode="choice">Nhìn chữ</button><button class="${quizMode==='listen'?'active':''}" data-mode="listen">Nghe</button></div>${quizMode==='listen'?`<p>Nghe ${example?'câu':'từ'}, tự nhớ nghĩa trước khi mở đáp án.</p><button class="primary" data-action="listen">◖ Phát ${example?'câu':'từ'}</button><p id="listenStatus" class="muted">Giọng đọc của thiết bị.</p><button class="soft" data-action="listenReveal">${listenShown?'Ẩn':'Xem'} chữ và nghĩa</button>${listenShown?`<div class="feedback">${example?sentence(example):`<p>${hanzi(w.hanzi)} — ${esc(w.meaning)}</p>`}</div>`:''}`:`<p>${esc(quiz.question)}</p><div class="answers">${quiz.choices.map((c,i)=>`<button data-answer="${i}" ${chosen!==null?'disabled':''} class="${chosen!==null&&i===quiz.answer?'correct':chosen===i?'incorrect':''}">${esc(c)}</button>`).join('')}</div>${chosen!==null?`<div class="feedback" role="status"><b>${chosen===quiz.answer?'Đúng.':'Hãy thử nhớ lại.'}</b><p>${esc(quiz.explain)}</p></div><button class="soft" data-action="retryQuiz">Thử lại</button>`:''}`}<p class="muted">${note}</p>`;
  return `<h3>Bạn còn nhớ nghĩa chính không?</h3><p>Nhìn chữ, tự đọc và nhớ nghĩa trước khi xem gợi ý.</p><div class="recall-word">${hanzi(w.hanzi)}</div><button class="soft" data-action="revealReview">${revealed?'Ẩn gợi ý':'Xem nghĩa'}</button>${revealed?`<div class="feedback"><b>${esc(w.meaning)}</b>${example?sentence(example):''}</div>`:''}<div class="grade-buttons"><button data-grade="again">Quên<small>10 phút</small></button><button data-grade="hard">Còn khó<small>1 ngày</small></button><button data-grade="good">Nhớ nghĩa<small>${intervals[Math.min(progress.card(w.id).step,4)]} ngày</small></button></div><p class="muted">Bạn có thể chọn mức nhớ ngay, không bắt buộc mở gợi ý. Đánh giá này hẹn ôn nghĩa, không chứng nhận đã biết dùng từ. ${note}</p>`;
 }
-function renderStage(){const w=selected;if(auditLesson(w).ready&&(stage<3||(w.lesson.version===2&&stage===3)))return renderStandardLesson(w,{stage,view:lessonView,usageIndex,exampleIndex:standardExampleIndex,trapIndex,checkState,esc,hanzi:hanziWords,rich:richWords,pinyinShown,py:pinyinOf});if(!['deep','editing'].includes(w.status))return renderFoundation(w);
+function renderStage(){const w=selected;if(auditLesson(w).ready&&(stage<3||(w.lesson.version===2&&stage===3)))return renderStandardLesson(w,{stage,view:lessonView,usageIndex,exampleIndex:standardExampleIndex,trapIndex,checkState,esc,hanzi:hanziWords,rich:richWords,pinyinShown,py:pinyinOf,shapeHTML:stage===2?renderShapeCompare(w):'',nearHTML:stage===2?renderNearCompare(w):''});if(!['deep','editing'].includes(w.status))return renderFoundation(w);
  if(stage===0)return `<p class="course-word-source">HSK ${w.level} · Mục ${w.sourceIndex} · ${statusLabels[w.status]}</p><span class="eyebrow">01 / HIỂU NGHĨA CHÍNH</span><section class="intro-word"><h3>Giới thiệu từ mới</h3>${w.intro.map((x,i)=>`${i===1?'<details class="other-readings"><summary>Cách đọc khác · trong phần giới thiệu</summary>':''}<p class="intro-reading">${hanzi(w.hanzi)} — <span class="pinyin">${esc(x.pinyin)}</span> — ${richWords(x.meaning)}</p>${x.sourcePinyin?`<details class="source-reading"><summary>Cách ghi ở nguồn Hanzii</summary><p class="intro-reading">${esc(x.sourcePinyin)}</p><p class="muted">Bài dùng cách đọc đã đối chiếu với đề cương. Khác biệt có thể liên quan thanh nhẹ, biến điệu hoặc cách ghi.</p></details>`:''}${i>0&&i===w.intro.length-1?'</details>':''}`).join('')}<div class="audio-row"><button class="soft" data-say="${w.hanzi}">◖ Nghe từ trong bài</button><button class="soft" data-say="${w.examples[0].zh}">Nghe trong câu</button></div><p class="muted">Cách đọc đã đối chiếu với đề cương chính thức khi có dữ liệu tương ứng.</p></section><h3>Hình dung tình huống</h3><p>${richWords(w.scene)}</p><div class="callout">${richWords(w.when)}</div><details><summary>Học thêm · ${w.more.length} mục</summary>${w.more.map(m=>`<h4>${esc(m.title)}</h4><p>${richWords(m.text)}</p>`).join('')}</details>`;
  if(stage===1){const ex=w.examples[exampleIndex];return `<span class="eyebrow">02 / GHÉP CÂU</span><h3>Từ đứng ở đâu?</h3><p class="pattern">${richWords(w.pattern)}</p><ul>${w.phrases.map(x=>`<li>${richWords(x)}</li>`).join('')}</ul><div class="example-card">${sentence(ex)}<div class="card-pager"><button class="soft" data-example="-1" ${exampleIndex===0?'disabled':''} aria-label="Ví dụ trước">←</button><span>Ví dụ ${exampleIndex+1}/${w.examples.length}</span><button class="soft" data-example="1" ${exampleIndex===w.examples.length-1?'disabled':''} aria-label="Ví dụ tiếp">→</button></div></div>${w.forms.length?`<details><summary>Phủ định và câu hỏi</summary>${w.forms.map(s=>`<div class="form-example">${sentence(s)}</div>`).join('')}</details>`:''}`}
- if(stage===2)return `<span class="eyebrow">03 / PHÂN BIỆT</span><div class="trap"><h3>Bẫy thường gặp</h3><p>${richWords(w.trap)}</p></div><section class="comparison"><span class="tag">GIỐNG MẶT CHỮ</span><h3>${hanzi(w.shape.pair)}</h3><p>${richWords(w.shape.difference)}</p>${w.shape.examples.map(x=>`<p class="contrast-line">${richWords(x)}</p>`).join('')}</section><details class="comparison"><summary>Gần nghĩa · ${esc(w.near.pair)}</summary><p>${richWords(w.near.difference)}</p>${w.near.examples.map(x=>`<p class="contrast-line">${richWords(x)}</p>`).join('')}</details><p class="muted">${richWords(w.recognize)} Chạm chữ Hán trong tiêu đề đối chiếu để mở phân tích.</p>`;
+ if(stage===2)return `<span class="eyebrow">03 / PHÂN BIỆT</span><div class="trap"><h3>Bẫy thường gặp</h3><p>${richWords(w.trap)}</p></div>${renderShapeCompare(w)}${renderNearCompare(w)}${w.recognize?`<p class="muted">${richWords(w.recognize)}</p>`:''}`;
  if(stage===3)return practiceHTML();
  return `<span class="eyebrow">05 / TỰ NHỚ VÀ HẸN ÔN</span><h3>Bạn dùng được từ này chưa?</h3><p>Nhìn chữ, tự đọc và nói một câu của bạn trước khi mở gợi ý.</p><div class="recall-word">${hanzi(w.hanzi)}</div><button class="soft" data-action="revealReview">${revealed?'Ẩn gợi ý':'Hiện gợi ý'}</button>${revealed?`<div class="feedback"><b>${esc(w.meaning)}</b><p>${esc(w.task)}</p>${sentence({zh:w.model,vi:'Một câu tham khảo; không phải đáp án duy nhất.'})}</div>`:''}<div class="grade-buttons"><button data-grade="again">Quên<small>10 phút</small></button><button data-grade="hard">Còn khó<small>1 ngày</small></button><button data-grade="good">Đã nhớ<small>${intervals[Math.min(progress.card(w.id).step,4)]} ngày</small></button></div><p class="muted">Bạn có thể chọn mức nhớ ngay, không bắt buộc mở gợi ý. Chỉ đánh dấu đã học khi bạn chọn một mức nhớ. “Từ tiếp theo” chỉ chuyển bài. Lịch gợi ý: 1, 3, 7, 14, 30 ngày.</p>`;
 }
 function practiceHTML(){const w=selected;return `<span class="eyebrow">04 / THỬ DÙNG</span><div class="practice-tabs" role="group" aria-label="Loại bài luyện"><button class="${quizMode==='choice'?'active':''}" data-mode="choice">Chọn câu</button><button class="${quizMode==='listen'?'active':''}" data-mode="listen">Nghe</button><button class="${quizMode==='self'?'active':''}" data-mode="self">Tự nói / viết</button></div>${quizMode==='choice'?`<h3>${esc(w.quiz.question)}</h3><div class="answers">${w.quiz.choices.map((x,i)=>`<button data-answer="${i}" ${chosen!==null?'disabled':''} class="${chosen!==null&&i===w.quiz.answer?'correct':chosen===i?'incorrect':''}">${esc(x)}</button>`).join('')}</div>${chosen!==null?`<div class="feedback" role="status"><b>${chosen===w.quiz.answer?'Đúng trong tình huống này.':'Hãy nhìn lại sự khác biệt.'}</b><p>${richWords(w.quiz.explain)}</p><p>Đáp án: ${esc(w.quiz.choices[w.quiz.answer])}</p></div><button class="soft" data-action="retryQuiz">Thử lại</button>`:''}`:quizMode==='listen'?`<h3>Nghe một câu, nhớ ý chính</h3><p>Chưa nhìn chữ: thử nhắc lại và nói nghĩa bằng tiếng Việt.</p><div class="listen-symbol" aria-hidden="true">◖</div><div class="audio-row"><button class="primary" data-action="listen">Phát câu</button><button class="soft" data-action="listenSlow">Nghe chậm</button></div><p id="listenStatus" class="muted">${heard?'Đã phát xong. Hãy tự nhớ trước khi xem.':'Giọng đọc zh-CN của thiết bị. Nếu chưa nghe được, kiểm tra giọng đọc trước.'}</p><button class="soft" data-action="listenReveal">${listenShown?'Ẩn câu và nghĩa':'Xem câu và nghĩa'}</button>${listenShown?`<div class="feedback">${sentence(w.examples[0])}</div>`:''}`:`<h3>${esc(w.task)}</h3><p>Hãy nói thành tiếng hoặc viết một câu trước khi mở gợi ý.</p><label for="selfAnswer">Câu của bạn (không lưu khi tải lại trang)</label><textarea id="selfAnswer" rows="3" placeholder="Viết bằng chữ Hán…">${esc(drafts.get(w.id)||'')}</textarea><button class="soft" data-action="selfReveal">${revealed?'Ẩn câu tham khảo':'Hiện câu tham khảo'}</button><div id="selfFeedback" ${revealed?'':'hidden'} class="feedback"><p lang="zh-CN">${hanziWords(w.model)}</p><p>Đây là một cách trả lời. App chưa tự chấm câu tự viết.</p><ul><li>Câu có đúng ý của tình huống không?</li><li>Từ mục tiêu đứng đúng vị trí chưa?</li><li>Cách ghép có giống mẫu đã học không?</li></ul><p>Khác câu mẫu chưa có nghĩa là sai. Cần phân biệt sai cấu trúc, khác nghĩa, thiếu ngữ cảnh và cách nói vẫn chấp nhận.</p></div>`}`;}
-function redrawBody(){stop();closeWz();$('#lessonBody').innerHTML=coverageNotice(selected)+renderStage()}
+function redrawBody(){stop();closeWz();$('#lessonBody').innerHTML=compareBackBar()+coverageNotice(selected)+renderStage()}
 function nextWord(){if(pos<session.length-1){openWord(session[pos+1],{queue:session,review:isReview,stage:isReview?4:0})}else{stop();content.innerHTML=`<section class="completion"><span class="complete-glyph">好</span><h2>Đã đi hết lượt này.</h2><p>Những từ đã tự đánh giá được lưu vào lịch ôn. Từ bỏ qua chưa tự đánh dấu đã học.</p><button class="primary" data-action="practiceSession">◇ Thực hành hội thoại bài vừa học</button><button class="soft" data-action="handsfreeSession">◖ Nghe rảnh tay bài vừa học</button><button class="soft" data-action="close">Về danh sách</button></section>`;}}
-function closeWord(render=true){stop();closeWz();dialog.close();document.body.classList.remove('word-open');if(render){if(routeName==='words')home();else if(routeName==='review')review();updateDue()}if(returnFocus?.isConnected)returnFocus.focus()}
+function closeWord(render=true){stop();closeWz();compareStack=[];dialog.close();document.body.classList.remove('word-open');if(render){if(routeName==='words')home();else if(routeName==='review')review();updateDue()}if(returnFocus?.isConnected)returnFocus.focus()}
 function exportProgress(){const blob=new Blob([JSON.stringify(progress.state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hanzi-viet-tu-vung-tien-do.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function importFile(e){const file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw Error('Bản sao phải nhỏ hơn 5 MB.');const s=JSON.parse(await file.text());if(!confirm('Thay tiến độ từ vựng hiện tại bằng bản sao này?'))return;progress.replace(s);notify('Đã nhập tiến độ từ vựng.');route()}catch(err){notify(err.message||'Không đọc được file.')}finally{e.target.value=''}}
 document.addEventListener('input',e=>{if(e.target.dataset.v2Draft&&selected)checkState.set(selected.id+':draft:'+e.target.dataset.v2Draft,e.target.value);if(e.target.id==='selfAnswer'&&selected)drafts.set(selected.id,e.target.value)});
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');if(!button||button.disabled||!dataset)return;const d=button.dataset;
+ if(d.compareOpen){if(selected)compareStack.push({id:selected.id,hanzi:selected.hanzi,stage});openWord(d.compareOpen,{stage:0,keepCompare:true});return}
+ if(d.compareBack){const prev=compareStack.pop();if(prev)openWord(prev.id,{stage:prev.stage,keepCompare:true});return}
  if(d.auditPage){auditPage+=Number(d.auditPage);renderAuditList();return}
  if(d.v2Hint){const key=selected.id+':hint:'+d.v2Hint;checkState.set(key,Math.min(3,(checkState.get(key)||0)+1));redrawBody();return}
  if(d.v2Unlock){checkState.set(selected.id+':self-unlocked',true);redrawBody();return}
@@ -438,6 +541,6 @@ function handlePlayer(action){
 window.speechSynthesis?.addEventListener('voiceschanged',showVoices);
 document.addEventListener('change',e=>{const key=e.target.dataset.display;if(!key)return;display[key]=e.target.checked;if(!Object.values(display).some(Boolean)){display[key]=true;e.target.checked=true;notify('Giữ ít nhất một mục hiển thị để chọn được từ.');return}saveDisplay();renderList()});
 
-async function boot(){try{const r=await fetch('./data/vocabulary/hanzii-course.json?v=batch-090');if(!r.ok)throw Error('Thiếu file data/vocabulary/hanzii-course.json.');dataset=validateCourse(await r.json());try{const pr=await fetch('./data/pinyin-dict.json?v=1');if(pr.ok){wzDict=await pr.json();pinyinOf=createPinyin(wzDict)}}catch{}words=dataset.words;try{const or2=await fetch('./data/word-overrides.json?v=1');if(or2.ok){const oj=await or2.json();if(oj&&typeof oj==='object'&&(oj.sentences||oj.words))wzOverrides=oj}}catch{}wordLookup=createWordLookup({courseWords:words,dict:wzDict,overrides:wzOverrides});try{const mr=await fetch('./data/practice/manifest.json?v=1');if(mr.ok){const mj=await mr.json();if(mj&&Array.isArray(mj.lessons))practiceManifest=mj}}catch{}try{const vr=await fetch('./audio/vocab/manifest.json?v=1');if(vr.ok){const vj=await vr.json();if(vj&&Array.isArray(vj.groups))vocabAudioManifest=vj}}catch{}audioOptions.to=words.length;const p=new URLSearchParams(location.search),id=p.get('word');const listenId=p.get('practice')||p.get('listen');if(listenId&&practiceManifest){const e=practiceManifest.lessons.find(x=>x.anchorWordId===listenId||x.key===listenId);const les=(dataset.lessons||[]).find(l=>l.wordIds.includes(listenId));if(e&&les&&les.wordIds[0]===e.key){practiceIds=[...les.wordIds];ensurePractice(e.key);if(!location.hash||location.hash==='#words')location.hash='practice'}}const saved=words.find(w=>w.id===id),step=Number(p.get('step')||0);if(saved)courseLevel=saved.level;route();if(saved){lessonPage=coursePages(dataset,filtered()).findIndex(l=>l.wordIds.includes(saved.id));openWord(saved.id,{stage:step,queue:lessonWords().map(w=>w.id)})}else if(id)notify('Từ được liên kết chưa có trong khóa học.');}catch(err){main.innerHTML=`<section class="panel"><h1>Chưa mở được bài học</h1><p>${esc(err.message)}</p><p>Hãy mở qua địa chỉ GitHub Pages, không mở file HTML trực tiếp.</p><button class="primary" id="retryLoad">Thử lại</button></section>`;$('#retryLoad').onclick=()=>location.reload()}}
+async function boot(){try{const r=await fetch('./data/vocabulary/hanzii-course.json?v=batch-090');if(!r.ok)throw Error('Thiếu file data/vocabulary/hanzii-course.json.');dataset=validateCourse(await r.json());courseIndex=buildCourseIndex(dataset);try{const pr=await fetch('./data/pinyin-dict.json?v=1');if(pr.ok){wzDict=await pr.json();pinyinOf=createPinyin(wzDict)}}catch{}words=dataset.words;try{const or2=await fetch('./data/word-overrides.json?v=1');if(or2.ok){const oj=await or2.json();if(oj&&typeof oj==='object'&&(oj.sentences||oj.words))wzOverrides=oj}}catch{}wordLookup=createWordLookup({courseWords:words,dict:wzDict,overrides:wzOverrides});try{const mr=await fetch('./data/practice/manifest.json?v=1');if(mr.ok){const mj=await mr.json();if(mj&&Array.isArray(mj.lessons))practiceManifest=mj}}catch{}try{const vr=await fetch('./audio/vocab/manifest.json?v=1');if(vr.ok){const vj=await vr.json();if(vj&&Array.isArray(vj.groups))vocabAudioManifest=vj}}catch{}audioOptions.to=words.length;const p=new URLSearchParams(location.search),id=p.get('word');const listenId=p.get('practice')||p.get('listen');if(listenId&&practiceManifest){const e=practiceManifest.lessons.find(x=>x.anchorWordId===listenId||x.key===listenId);const les=(dataset.lessons||[]).find(l=>l.wordIds.includes(listenId));if(e&&les&&les.wordIds[0]===e.key){practiceIds=[...les.wordIds];ensurePractice(e.key);if(!location.hash||location.hash==='#words')location.hash='practice'}}const saved=words.find(w=>w.id===id),step=Number(p.get('step')||0);if(saved)courseLevel=saved.level;route();if(saved){lessonPage=coursePages(dataset,filtered()).findIndex(l=>l.wordIds.includes(saved.id));openWord(saved.id,{stage:step,queue:lessonWords().map(w=>w.id)})}else if(id)notify('Từ được liên kết chưa có trong khóa học.');}catch(err){main.innerHTML=`<section class="panel"><h1>Chưa mở được bài học</h1><p>${esc(err.message)}</p><p>Hãy mở qua địa chỉ GitHub Pages, không mở file HTML trực tiếp.</p><button class="primary" id="retryLoad">Thử lại</button></section>`;$('#retryLoad').onclick=()=>location.reload()}}
 boot();
 
