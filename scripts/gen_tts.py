@@ -391,7 +391,7 @@ def stretch_part4_pauses_wav(
     Uses utterance-level F0 contrast + dynamic programming over consecutive spacing (2.5s..7.8s)
     anchored immediately before the outro, so high-tone Mandarin answers never cause drift into Part 3.
     """
-    total_dur, all_silences = detect_silences_wav(wav_in, noise_db=-38.0, min_silence_sec=0.35)
+    total_dur, all_silences = detect_silences_wav(wav_in, noise_db=-38.0, min_silence_sec=0.28)
 
     with wave.open(str(wav_in), "rb") as wf:
         params = wf.getparams()
@@ -428,19 +428,22 @@ def stretch_part4_pauses_wav(
     cands: list[tuple[float, float, float, float]] = []  # (s, e, d, score)
     for idx in range(last_ans_idx):
         _, _, f0_b, pa = utts[idx]
-        if pa is None or pa[0] < start_t or pa[2] < 0.40:
+        if pa is None or pa[0] < start_t or pa[2] < 0.30:
             continue
         _, _, f0_a, _ = utts[idx + 1]
         if f0_b <= 0.0 or f0_a <= 0.0 or f0_b < f0_a:
             continue
-        # Reject female->female pauses inside the Part 4 Vietnamese intro
-        if f0_a > 160.0 and (f0_b - f0_a) < 25.0:
+        # Reject weak female->female pauses inside the Part 4 Vietnamese intro,
+        # while allowing high-tone Mandarin answers (up to ~190 Hz when pitch drop >= 25 Hz
+        # or ~170 Hz when pitch drop >= 15 Hz).
+        drop = f0_b - f0_a
+        if (f0_a > 170.0 and drop < 25.0) or (f0_a > 160.0 and drop < 15.0):
             continue
         score = (
-            (f0_b - f0_a)
+            drop
             + (25.0 if f0_b >= 165.0 else -30.0)
-            + (30.0 if f0_a <= 150.0 else -15.0)
-            + (10.0 if pa[2] >= 0.55 else 0.0)
+            + (30.0 if f0_a <= 155.0 else (10.0 if f0_a <= 170.0 else -15.0))
+            + (10.0 if pa[2] >= 0.50 else 0.0)
         )
         cands.append((pa[0], pa[1], pa[2], score))
 
@@ -652,7 +655,7 @@ def main() -> int:
                 raw_wav,
                 final_wav,
                 expected_count=part4_expected,
-                min_ok_sec=2.5,
+                min_ok_sec=2.8,
                 target_sec=3.0,
             )
             print("\n=== HẬU KIỂM CỤC BỘ (0 API REQUEST) ===")
