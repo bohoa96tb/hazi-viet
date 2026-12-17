@@ -179,3 +179,20 @@ body:has(.word-dashboard) main{max-width:960px;padding-top:20px}.compact-heading
 .shape-hint{font-size:12px!important;margin:8px 0 0}
 .near-compare .near-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 @media(max-width:600px){.shape-compare{padding:13px 12px}.shape-pair-grid{gap:8px}.shape-card{padding:10px 7px}.shape-glyph{font-size:34px}.shape-py{font-size:12px}.shape-meaning{font-size:11.5px}.shape-loc-current,.shape-loc-btn,.shape-loc-muted{font-size:10.5px;padding:4px 7px}}
+
+/* Sino-Vietnamese (Hán–Việt) secondary labels + false-friend warnings */
+.table-meaning{font-weight:600;color:var(--text)}
+.table-hv{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:9.5px;line-height:1.25;letter-spacing:.25px;color:#7a857d;min-width:0}
+.table-hv-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-hv-trap{flex-shrink:0;font-size:8.5px;font-weight:650;letter-spacing:0;color:#9a4b1f;background:#fdf2e6;border:1px solid #ecc9a7;border-radius:999px;padding:1px 5px;line-height:1.25;white-space:nowrap}
+.intro-meaning-main{font-weight:650;color:var(--ink)}
+.hv-block{margin:2px 0 12px}
+.hv-block.is-trap{padding:9px 12px;border-radius:11px;background:#fdf6ec;border:1px solid #ebd7bd;border-left:3px solid #c97a3b}
+.hv-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.hv-label{font-size:11.5px;line-height:1.4;letter-spacing:.35px;color:#6e7b73}
+.hv-label b{font-weight:650;color:#546159}
+.hv-trap-badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.15px;color:#9a4b1f;background:#fbe9d4;border:1px solid #e7c097;border-radius:999px;padding:1px 8px;line-height:1.4}
+.hv-trap-note{margin:5px 0 0;font-size:13.5px!important;line-height:1.5!important;color:#7a441e}
+.wz-hv{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:4px 0 0}
+.wz-hv-note{font-size:12.5px!important;margin:3px 0 4px}
+@media(max-width:600px){.word-dashboard .table-hv{font-size:9px}.table-hv-trap{font-size:8px;padding:1px 4px}.hv-block.is-trap{padding:8px 10px}.hv-trap-note{font-size:12.5px!important}}
