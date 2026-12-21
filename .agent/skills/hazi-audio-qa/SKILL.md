@@ -99,3 +99,12 @@ Trước khi chạy `scripts/check_transcript.py`, bắt buộc phản biện to
 2. **CẤM đưa vào MP3:**
    - **Không** đọc số bài/số từ kiểu `"giống từ ở Bài 4, số 17"` trong audio.
    - **Không** mô tả chi tiết nét Hán tự gần giống trong MP3 (phần trực quan bộ thủ/nét chữ và thẻ định vị `HSK X · Bài Y · Từ số Z` dành riêng cho giao diện web `vocabulary.html`) để giữ thời lượng an toàn `~4:30–5:30` trong đúng 1 request TTS.
+
+---
+
+## 6. Quy tắc cứng bổ sung HSK 2 (kiểm định thực tế hanzii-l2-b01, 2026-12-21)
+
+1. **Khóa thời lượng an toàn 5:00–6:00:** Phần 2 chỉ viết **8–10 câu mẫu ngắn gọn** (1–2 vế ngắn, phủ đủ từ mới kết hợp Phần 3). Không viết 15–17 câu dài; trên 7 phút TTS rất dễ trộn ngôn ngữ Việt–Trung.
+2. **Từ đa âm ở Phần 1:** KHÔNG BAO GIỜ đọc 1 âm rồi ghép nghĩa của 2 âm khác nhau. Chỉ chọn nghĩa đúng của bài (ví dụ `长` = dài; `得` bổ ngữ mức độ `de` không dịch là "phải" `děi`; `卡` ở HSK 2 chỉ dịch "thẻ"); nếu dạy cả 2 âm thì đọc tách biệt từng âm kèm nghĩa riêng. Câu liên kết đồng âm diễn đạt tự nhiên, tránh mơ hồ (ví dụ: "nghe giống từ 'vào' đã học", không viết "nghe giống từ chỉ vào").
+3. **Cổng Audio QA soi Phần 3:** Bắt buộc nghe kỹ cả Lượt 1 và Lượt 2 Phần 3, chặn tuyệt đối lỗi TTS tự nhảy tiếng Việt giữa câu tiếng Trung.
+4. **Kéo giãn pause Phần 4:** Script hậu xử lý phải bắt đúng điểm chuyển giọng Nữ (câu tiếng Việt) → Nam (đầu câu đáp án tiếng Trung); tuyệt đối không chèn khoảng lặng 3.0s vào giữa hai vế của cùng một câu đáp án tiếng Trung. Ứng viên pause phải có giọng trước là nữ rõ ràng (F0 ≥ 165 Hz) và độ rơi cao độ ≥ 20 Hz sang giọng nam.
