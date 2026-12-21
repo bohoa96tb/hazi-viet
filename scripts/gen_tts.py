@@ -437,6 +437,12 @@ def stretch_part4_pauses_wav(
         # while allowing high-tone Mandarin answers (up to ~190 Hz when pitch drop >= 25 Hz
         # or ~170 Hz when pitch drop >= 15 Hz).
         drop = f0_b - f0_a
+        # Hard rule (2026-12-21): a Part 4 reflex pause must start after a clearly
+        # female Vietnamese prompt (F0 >= 165 Hz) with a >= 20 Hz drop to the male
+        # answer. This rejects pauses between two clauses of the same Chinese
+        # answer (e.g. 天气越热 / 我越想喝水), whose first clause is male-pitched.
+        if f0_b < 165.0 or drop < 20.0:
+            continue
         if (f0_a > 170.0 and drop < 25.0) or (f0_a > 160.0 and drop < 15.0):
             continue
         score = (
